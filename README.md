@@ -1,4 +1,4 @@
-# E-NOSE SIGNAL LAB V2.0 (Glacier Cobalt & Emerald Edition)
+# E-NOSE SIGNAL LAB
 
 **Universal Multi-Dataset Electronic Nose Digital Signal Processing & Instrumentation Analysis Laboratory**  
 Department of Instrumentation Engineering, Faculty of Vocational Studies, Institut Teknologi Sepuluh Nopember (ITS)  
