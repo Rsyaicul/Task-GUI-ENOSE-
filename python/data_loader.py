@@ -160,16 +160,15 @@ def find_raw_dir() -> Path:
     d = C.resolve(cfg["paths"]["raw_dir"])
     if d.exists() and any(d.rglob("*.txt")):
         return d
-    ds_cand = (
-        C.datasets_root()
-        / "Calibration chemicals selection for electronic noses based on Silhouette coefficient"
-        / "data"
-        / "dataset"
-    )
-    if ds_cand.exists() and any(ds_cand.rglob("*.txt")):
-        return ds_cand
+    for folder in (
+        "calibration",
+        "Calibration chemicals selection for electronic noses based on Silhouette coefficient",
+    ):
+        ds_cand = C.datasets_root() / folder / "data" / "dataset"
+        if ds_cand.exists() and any(ds_cand.rglob("*.txt")):
+            return ds_cand
     raise DatasetError(
-        f"Folder dataset tidak ditemukan: {d} maupun {ds_cand}. Jalankan scripts/setup.ps1."
+        f"Folder dataset tidak ditemukan: {d}. Jalankan scripts/setup.ps1."
     )
 
 
