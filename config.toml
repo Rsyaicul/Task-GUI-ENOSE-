@@ -9,8 +9,8 @@ random_seed = 42
 
 [paths]
 # Path relatif terhadap project root (tidak ada path absolut mesin pengguna).
-datasets_root = "../Datasheets"
-dataset_zip_dir = "../Calibration chemicals selection for electronic noses based on Silhouette coefficient"
+datasets_root = "Datasheets"
+dataset_zip_dir = "Datasheets/Calibration chemicals selection for electronic noses based on Silhouette coefficient"
 raw_dir = "dataset/raw/data_extracted/data/dataset"
 results_dir = "results"
 cache_dir = "results/cache"

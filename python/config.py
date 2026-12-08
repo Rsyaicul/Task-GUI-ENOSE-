@@ -92,8 +92,15 @@ def resolve(rel: str) -> Path:
 
 def datasets_root() -> Path:
     cfg = load_config()
-    rel = cfg.get("paths", {}).get("datasets_root", "../Datasheets")
-    return resolve(rel)
+    rel = cfg.get("paths", {}).get("datasets_root", "Datasheets")
+    primary = resolve(rel)
+    if primary.exists():
+        return primary
+    for fallback in ("Datasheets", "../Datasheets"):
+        cand = resolve(fallback)
+        if cand.exists():
+            return cand
+    return primary
 
 
 def results_dir(sub: str = "") -> Path:

@@ -3,13 +3,33 @@ $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 Set-Location $Root
 
-$env:ENOSE_PROJECT_ROOT = $Root
-$env:ENOSE_PYTHON = (Resolve-Path ".venv\Scripts\python.exe").Path
+# Launch E-NOSE SIGNAL LAB Rust GUI with configured Python backend
+$ErrorActionPreference = "Stop"
+$Root = Split-Path -Parent $PSScriptRoot
+Set-Location $Root
 
-$exe = Join-Path $Root "rust_gui\target\release\enose_signal_lab.exe"
-if (-not (Test-Path $exe)) {
-    Write-Host "GUI executable not built yet. Building first..." -ForegroundColor Yellow
+if (-not (Test-Path ".venv\Scripts\python.exe")) {
+    Write-Host "Virtual environment .venv belum ada. Menjalankan setup.ps1 otomatis..." -ForegroundColor Yellow
+    & "$PSScriptRoot\setup.ps1"
+}
+
+$env:ENOSE_PROJECT_ROOT = $Root
+if (Test-Path ".venv\Scripts\python.exe") {
+    $env:ENOSE_PYTHON = (Resolve-Path ".venv\Scripts\python.exe").Path
+} else {
+    $env:ENOSE_PYTHON = "python"
+}
+
+$rootExe = Join-Path $Root "enose_signal_lab.exe"
+$releaseExe = Join-Path $Root "rust_gui\target\release\enose_signal_lab.exe"
+if (Test-Path $rootExe) {
+    $exe = $rootExe
+} elseif (Test-Path $releaseExe) {
+    $exe = $releaseExe
+} else {
+    Write-Host "GUI executable not found. Building first..." -ForegroundColor Yellow
     & "$PSScriptRoot\build_gui.ps1"
+    $exe = $releaseExe
 }
 
 Write-Host "Launching E-NOSE SIGNAL LAB..." -ForegroundColor Cyan

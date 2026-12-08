@@ -208,13 +208,20 @@ DATASET_ORDER: tuple[str, ...] = (
 
 def resolve_dataset_folder(spec: DatasetSpec, root: Path | None = None) -> Path | None:
     ds_root = Path(root) if root is not None else config.datasets_root()
-    candidate = ds_root / spec.folder_name
-    if candidate.exists():
-        return candidate
-    if spec.dataset_id == "calibration":
-        alt = config.resolve(config.load_config()["paths"]["raw_dir"])
-        if alt.exists():
-            return alt
+    for name in (spec.folder_name, spec.dataset_id):
+        candidate = ds_root / name
+        if candidate.exists():
+            return candidate
+    if root is None:
+        for alt_base in (config.PROJECT_ROOT / "Datasheets", (config.PROJECT_ROOT / "../Datasheets").resolve()):
+            for name in (spec.folder_name, spec.dataset_id):
+                alt_cand = alt_base / name
+                if alt_cand.exists():
+                    return alt_cand
+        if spec.dataset_id == "calibration":
+            alt = config.resolve(config.load_config()["paths"]["raw_dir"])
+            if alt.exists():
+                return alt
     return None
 
 
