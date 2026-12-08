@@ -1,4 +1,4 @@
-# E-NOSE SIGNAL LAB V2.1
+# E-NOSE SIGNAL LAB 
 
 **Platform Analisis Sinyal dan Pengenalan Pola Multi-Dataset *Electronic Nose* dengan Arsitektur Hibrida Rust--Python**
 
