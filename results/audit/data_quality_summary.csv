@@ -1,0 +1,9 @@
+dataset_id,status,n_recordings,n_valid,n_excluded,total_nan_cells,total_inf_cells,n_duplicate_groups,warning_count,sampling_provenance
+calibration,OK,419,415,4,0,0,67,1,"documented_txt_1Hz (Ts = 1.0 s, cols 5..51, 2 batches)"
+beef,OK,12,12,0,0,0,0,0,verified_column_Minute (diff = 1.0 min -> Ts = 60.0 s)
+pork,OK,420,420,0,0,0,0,1,"documented_120s_over_60_samples (Ts = 2.0 s, fs = 0.5 Hz)"
+nh3_h2,OK,35,35,0,0,0,0,2,sample_index_only (no timestamps or verified Hz in dataset/PDF)
+explosives,OK,420,420,0,0,0,3,3,"documented_300s_1Hz (Ts = 1.0 s, HDF5 shape 420x7x300)"
+staircase,OK,99,99,0,0,0,0,1,"documented_heater_sweep (2.6..5.4 V, step 0.2 V, sensor-major 15x30)"
+fruit,OK,40,40,0,0,0,0,5,"irregular_utc_timestamps (asynchronous MQ-4, MQ-135, TGS2602, AS7263 NIR)"
+polymer,OK,8,8,0,0,0,0,1,documented_pdf_30s_interval (Raw Data sheet: 8 IDA arrays x 3800 rows x 7 sensors)

@@ -1,0 +1,31 @@
+{
+  "calibration": [
+    "4 rekaman calibration dikecualikan pada audit kualitas (saturasi panjang -5000)."
+  ],
+  "beef": [],
+  "pork": [
+    "KONFLIK PEMETAAN LABEL: Documents.pdf menyebut S000=100% sapi & S100=100% babi, sedangkan modul kuliah menyebut S000..S100 sebagai % babi. Kode asli S000..S100 dipertahankan."
+  ],
+  "nh3_h2": [
+    "Laju cuplik waktu (Hz) & satuan konsentrasi Gas A/B tidak terdokumentasi; sumbu = sample_index (spektrum: cycles/sample).",
+    "Ditemukan 34 baris duplikat persis di CSV mentah."
+  ],
+  "explosives": [
+    "MODE TERBATAS: Dataset ini dibatasi strictly pada DSP bentuk gelombang generik (klasifikasi & deteksi dini dinonaktifkan).",
+    "File ZIP bersarang tidak dimuat dua kali; hanya sensors_data_augmented.h5 yang digunakan.",
+    "Terdeteksi 3 kelompok rekaman duplikat identik (umum pada dataset teraugmentasi)."
+  ],
+  "staircase": [
+    "Sumbu independen adalah tegangan heater (V), BUKAN waktu. Filter Hz dan STFT waktu dinonaktifkan; FFT dinyatakan dalam cycles/V."
+  ],
+  "fruit": [
+    "Aliran sensor MOS (MQ4, MQ135, TGS2602) & AS7263 NIR dicatat secara ASINKRON dengan timestamp tidak seragam; aliran dipertahankan terpisah dan TIDAK diinterpolasi lintas jeda panjang.",
+    "as7263-nir-mango.csv memakai kolom 'level' sebagai alias label.",
+    "as7263-nir-strawberry.csv tidak memiliki kolom 'label'; baris ditandai UNLABELED.",
+    "mq4-gas-carrot.csv tidak memiliki kolom 'label'; baris ditandai UNLABELED.",
+    "Terdeteksi 65 sample_id dengan perbedaan label antaraliran sensor."
+  ],
+  "polymer": [
+    "Sheet 'Raw Data' berisi 8 array (IDA #1..IDA #8) masing-masing 7 sensor resistansi tanpa kolom analit/konsentrasi eksplisit."
+  ]
+}

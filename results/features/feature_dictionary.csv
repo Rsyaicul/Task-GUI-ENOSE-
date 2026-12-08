@@ -1,0 +1,24 @@
+feature,definition,unit,domain,core,suitable_for_ratio_scaling
+mean_response,Rata-rata respons selama paparan relatif baseline,satuan kanal,time,True,True
+max_response,Perubahan maksimum terhadap baseline (max s di paparan - base_ref),satuan kanal,time,True,True
+min_response,Perubahan minimum terhadap baseline (min s di paparan - base_ref),satuan kanal,time,True,True
+positive_peak,"max(0, max_response)",satuan kanal,time,False,True
+negative_peak,"min(0, min_response)",satuan kanal,time,False,True
+absolute_peak,max |s - base_ref| di paparan,satuan kanal,time,False,True
+peak_time_s,Waktu puncak mutlak sejak awal paparan,s,time,False,False
+steady_state,Rata-rata N sampel terakhir fase paparan - base_ref (Class_test.py baris 192-193),satuan kanal,time,False,True
+auc,"Luas di bawah kurva (s - base_ref) selama paparan, aturan trapesium",satuan kanal x s,time,True,True
+max_slope,Maksimum np.gradient(s)/Ts di paparan,satuan kanal / s,time,True,True
+min_slope,Minimum np.gradient(s)/Ts di paparan,satuan kanal / s,time,False,True
+rms,sqrt(mean((s-base_ref)^2)) di paparan,satuan kanal,time,False,True
+std,Simpangan baku s di paparan,satuan kanal,time,False,True
+energy,"sum((s-base_ref)^2)*Ts - energi MATEMATIS, bukan joule",satuan kanal^2 x s,time,False,False
+rise_time_10_90_s,Waktu naik 10-90% puncak (hanya bila respons cukup monoton & puncak >> derau baseline),s,time,False,False
+spectral_centroid_hz,Pusat massa spektrum (tanpa DC),Hz,frequency,False,False
+band_power,"Daya pita 0,005-0,1 Hz dari |X|^2/N^2",satuan kanal^2,frequency,False,False
+dominant_freq_hz,Frekuensi non-DC dominan (NaN bila tidak menonjol >3x median),Hz,frequency,False,False
+dft_mag_0,|X[0]|/N dari DFT rect pada (s-base_ref) segmen paparan,satuan kanal,frequency,False,True
+dft_mag_1,|X[1]|/N dari DFT rect pada (s-base_ref) segmen paparan,satuan kanal,frequency,False,True
+dft_mag_2,|X[2]|/N dari DFT rect pada (s-base_ref) segmen paparan,satuan kanal,frequency,False,True
+dft_mag_3,|X[3]|/N dari DFT rect pada (s-base_ref) segmen paparan,satuan kanal,frequency,False,True
+dft_mag_4,|X[4]|/N dari DFT rect pada (s-base_ref) segmen paparan,satuan kanal,frequency,False,True

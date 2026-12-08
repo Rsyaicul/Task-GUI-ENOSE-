@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+rust_gui/target/
+dataset/raw/
+dataset/processed/*.parquet
+dataset/processed/*.npz
+dataset/processed/*.pkl
+results/cache/
+*.log.tmp
+*.zip
+ENose_SPS_Review_Package.zip
+ENose_SPS_V2_Review_Package.zip

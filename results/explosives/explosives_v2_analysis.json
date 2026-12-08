@@ -1,0 +1,28 @@
+{
+  "dataset_id": "explosives",
+  "status": "OK",
+  "n_recordings": 420,
+  "n_valid": 420,
+  "recommended_filter": "gaussian",
+  "filter_reason": "Filter terpilih 'gaussian' untuk explosives/MOX1 (N=300, sumbu=time): reduksi kekasaran derau 97.5%, preservasi puncak 0.966, preservasi AUC 0.9988.",
+  "pca_explained_variance": [
+    0.4368780196963355,
+    0.16196198108180215,
+    0.12979400223345708
+  ],
+  "specific_analysis": {
+    "dataset_id": "explosives",
+    "summary_title": "Mixed Explosives Waveforms (Restricted Generic DSP Mode Only)",
+    "restriction_mode": "generic_dsp_only",
+    "classification_enabled": false,
+    "n_waveforms_inspected": 60,
+    "mox1_mean_pp_to_roughness_ratio": 107.96148402456059,
+    "mox1_mean_spectral_centroid_hz": 0.00535254468984039
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\explosives\\figures\\explosives_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\explosives\\figures\\explosives_spectrum.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\explosives\\figures\\explosives_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:10.041119"
+}

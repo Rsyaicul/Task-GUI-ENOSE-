@@ -1,0 +1,146 @@
+{
+  "dataset_id": "beef",
+  "status": "OK",
+  "n_recordings": 12,
+  "n_valid": 12,
+  "recommended_filter": "gaussian",
+  "filter_reason": "Filter terpilih 'gaussian' untuk beef/MQ135 (N=2220, sumbu=time): reduksi kekasaran derau 97.76%, preservasi puncak 0.9843, preservasi AUC 1.0.",
+  "pca_explained_variance": [
+    0.3943657673961389,
+    0.16480118072634686,
+    0.1271225481252273
+  ],
+  "specific_analysis": {
+    "dataset_id": "beef",
+    "summary_title": "Beef Cuts TVC Progression & GroupKFold Regression",
+    "cuts": [
+      {
+        "cut": "Inside-Outside",
+        "tvc_min": 2.0022200000000003,
+        "tvc_mean": 4.5889395452051245,
+        "tvc_max": 5.61973276543441,
+        "mq135_mean": 13.303022522522522,
+        "mq2_mean": 7.147626126126126,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Round",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 11.820283783783783,
+        "mq2_mean": 9.89573873873874,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Top_Sirloin",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 17.70372972972973,
+        "mq2_mean": 6.3996036036036035,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Tenderloin",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 13.799572072072074,
+        "mq2_mean": 5.432324324324324,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Flap_meat",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 8.70751801801802,
+        "mq2_mean": 5.649761261261261,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Striploin",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 13.780734234234236,
+        "mq2_mean": 6.072873873873873,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Rib_eye",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 10.856472972972973,
+        "mq2_mean": 5.860612612612613,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Skirt_meat",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 11.850576576576577,
+        "mq2_mean": 8.525581081081082,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Brisket",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 9.158999999999999,
+        "mq2_mean": 7.363477477477478,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Clod_Chuck",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 14.112779279279279,
+        "mq2_mean": 6.795391891891892,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Shin",
+        "tvc_min": 1.87589,
+        "tvc_mean": 4.630506104936871,
+        "tvc_max": 5.75803314653214,
+        "mq135_mean": 12.39654954954955,
+        "mq2_mean": 7.394360360360362,
+        "transitions_label": 3
+      },
+      {
+        "cut": "Fat",
+        "tvc_min": 2.10902,
+        "tvc_mean": 4.645726401221911,
+        "tvc_max": 5.735777650130194,
+        "mq135_mean": 15.078734234234238,
+        "mq2_mean": 7.6094189189189185,
+        "transitions_label": 3
+      }
+    ],
+    "tvc_regression": {
+      "rmse": 1.1924503727476308,
+      "mae": 0.744648336852321,
+      "r2": -0.12434670042906926,
+      "pearson_r": 0.6975240773828051
+    },
+    "permutation_baseline": {
+      "rmse": 0.020844745017911833,
+      "mae": 0.015136702168459686,
+      "r2": -1.7419337838007292,
+      "pearson_r": -0.20118140427120304
+    },
+    "cv_protocol": "GroupKFold(n_splits=6, group=experimental_group_id)"
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\beef\\figures\\beef_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\beef\\figures\\beef_spectrum.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\beef\\figures\\beef_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:05.776375"
+}

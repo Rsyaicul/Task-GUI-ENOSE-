@@ -1,0 +1,37 @@
+{
+  "dataset_id": "calibration",
+  "status": "OK",
+  "n_recordings": 419,
+  "n_valid": 415,
+  "recommended_filter": "gaussian",
+  "filter_reason": "Filter terpilih 'gaussian' untuk calibration/G01 (N=1458, sumbu=time): reduksi kekasaran derau 89.14%, preservasi puncak 0.9754, preservasi AUC 0.9992.",
+  "pca_explained_variance": [
+    0.3141749381086407,
+    0.16898990535324346,
+    0.10267222480369222
+  ],
+  "specific_analysis": {
+    "dataset_id": "calibration",
+    "summary_title": "Calibration Chemicals Drift Audit & Class-Support Diagnosis",
+    "doc_info": {
+      "n_total": 419,
+      "n_valid": 415,
+      "batches": [
+        1,
+        2
+      ]
+    },
+    "class_support_diagnosis": {
+      "issue": "UserWarning: y_pred contains classes not in y_true",
+      "root_cause": "Model LDA/kNN dilatih atas seluruh 14 kelas pada Batch 1 (source). Ketika subset target_eval mengecualikan gas referensi (mis. exclude_chem_key pada modul non-reference) atau ketika sebuah fold uji kehilangan kelas langka, y_pred tetap dapat memprediksi ID kelas yang tidak ada di y_true.",
+      "verified_trigger_in_v1": "classification.py :: train_test_batches(..., exclude_chem_key=...) & compute_metrics()",
+      "resolution_in_v2": "compute_metrics sekarang mencatat unexpected_predicted_classes secara eksplisit dan menghitung balanced_accuracy sebagai macro-recall atas true_labels_present (identik secara matematis tanpa warning palsu)."
+    }
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\calibration\\figures\\calibration_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\calibration\\figures\\calibration_spectrum.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\calibration\\figures\\calibration_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:04.446701"
+}

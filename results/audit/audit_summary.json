@@ -1,0 +1,64 @@
+{
+  "total_files": 419,
+  "readable_recordings": 419,
+  "unreadable_recordings": 0,
+  "valid_for_modeling": 418,
+  "excluded_from_modeling": 1,
+  "n_batches": 2,
+  "batch_counts": {
+    "1": 209,
+    "2": 210
+  },
+  "batch_date_ranges": {
+    "1": {
+      "min": "20211210",
+      "max": "20220119"
+    },
+    "2": {
+      "min": "20220414",
+      "max": "20220506"
+    }
+  },
+  "n_chemicals": 14,
+  "chemicals": [
+    "Acetaldehyde",
+    "Acetic acid",
+    "Acetone",
+    "Ammonia",
+    "Benzene",
+    "Ethanol",
+    "Ethyl acetate",
+    "Formaldehyde",
+    "Isopropanol (2-Propanol)",
+    "Tetrachloroethylene",
+    "Tetrahydrofuran",
+    "Toluene",
+    "n-Butylamine",
+    "n-Hexane"
+  ],
+  "concentrations_ppm": [
+    30,
+    50,
+    100
+  ],
+  "n_numeric_columns": 46,
+  "n_env_channels": 7,
+  "n_gas_channels": 39,
+  "length_min": 1451,
+  "length_median": 1454.0,
+  "length_max": 1468,
+  "total_samples": 609374,
+  "sampling_dt_median_s": 1.0,
+  "nominal_fs_hz": 1.0,
+  "n_duplicate_groups": 67,
+  "n_recordings_with_short_sat": 4,
+  "n_recordings_with_long_sat": 4,
+  "n_recordings_with_ts_anomalies": 301,
+  "mean_gas_hold_fraction": 0.11408526650474897,
+  "constant_channels": [
+    "E03"
+  ],
+  "encodings": {
+    "utf-8": 419
+  }
+}

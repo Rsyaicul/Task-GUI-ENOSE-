@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[indonesian]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\usepackage{xcolor}
+
+\geometry{margin=2.2cm}
+\graphicspath{{figures/}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=teal!70!black
+}
+
+\title{\textbf{Laporan Proyek Akhir Sistem Pengolahan Sinyal}\\[4pt]
+\large Analisis Rantai \textit{Raw $\rightarrow$ Cleaned $\rightarrow$ Filtered $\rightarrow$ Process} pada Delapan Dataset Electronic Nose dengan Arsitektur Hibrida Python--Rust}
+\author{\textbf{Rasya Firza Rais} (NRP 2042251056 -- Kelas 3C)\\[2pt]
+Departemen Teknik Instrumentasi, Fakultas Vokasi\\
+Institut Teknologi Sepuluh Nopember (ITS)\\[4pt]
+Dosen Pengampu: \textbf{Ahmad Radhy, S.Si., M.Si.}}
+\date{Desember 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Laporan ini menyajikan rancangan, implementasi algoritma, audit metadata, dan hasil eksperimental dari workstation \textbf{E-NOSE SIGNAL LAB V2.0 (Glacier Cobalt \& Emerald Edition)} untuk mengolah delapan keluarga dataset \textit{electronic nose} (total 1.453 rekaman; 1.449 rekaman valid). Seluruh komputasi ilmiah dieksekusi di mesin Python (\texttt{NumPy/SciPy/scikit-learn}) dan disajikan melalui antarmuka desktop Rust (\texttt{eframe/egui/egui\_plot}). Mengikuti prinsip pengolahan sinyal instrumentasi yang valid secara fisis, setiap sampel sinyal melewati empat tahap eksplisit: (1) pemuatan data mentah teraudit (\textit{Raw}), (2) perbaikan nilai tak valid/\texttt{-5000} serta penekanan derau impulsif berbasis MAD/Hampel secara non-destruktif (\textit{Cleaned}), (3) pemfilteran digital berfasa-nol/Savitzky--Golay tanpa smearing pencilan (\textit{Filtered}), dan (4) analisis domain frekuensi/turunan/fitur/pembelajaran mesin (\textit{Process}) sesuai batasan sumbu masing-masing dataset.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+\section{Pendahuluan dan Landasan Teoretis}
+Sinyal keluaran larik sensor gas kemoresistif (MOS, MOX, maupun komposit polimer) pada instrumen \textit{electronic nose} (e-nose) tidak bersifat periodik ideal, melainkan mengandung empat komponen utama:
+\begin{equation}
+y[n] = (c * h)[n] + d[n] + v[n] + s[n]
+\end{equation}
+dengan $(c * h)[n]$ merupakan konvolusi antara profil konsentrasi kimia dan respons impuls sensor, $d[n]$ adalah pergeseran lambat (\textit{drift}) akibat suhu, kelembapan, dan penuaan sensor, $v[n]$ adalah derau lebar pita elektronika/kuantisasi ADC, serta $s[n]$ menyatakan artefak impulsif (\textit{spike}) dan kode saturasi pembacaan (misalnya nilai \texttt{-5000} pada dataset kalibrasi).
+
+Kesalahan umum pada pengolahan sinyal sensor terjadi ketika filter linear (seperti \textit{moving average}, FIR, atau Savitzky--Golay) langsung diterapkan pada data mentah yang masih mengandung $s[n]$. Filter linear menyebarkan energi \textit{spike} ke sampel tetangga menjadi distorsi palsu (\textit{smearing}). Oleh sebab itu, sistem ini menerapkan tahap pembersihan eksplisit (\texttt{preprocessing.clean\_signal\_stage}) sebelum penyaringan digital:
+\begin{equation}
+x_{\text{raw}}[n] \xrightarrow{\text{Stage 1}\rightarrow\text{2: Repair + MAD/Hampel}} x_{\text{cleaned}}[n] \xrightarrow{\text{Stage 2}\rightarrow\text{3: Digital Filter}} y_{\text{filtered}}[n] \xrightarrow{\text{Stage 4: FFT/PSD/Fitur}} \mathbf{f}
+\end{equation}
+
+Selain pembersihan sinyal, laporan ini mematuhi aturan keterbatasan sumber data:
+\begin{enumerate}
+    \item Sumbu frekuensi dinyatakan dalam $\text{Hz}$ hanya bila periode cuplik $T_s$ terverifikasi seragam; dataset \texttt{nh3\_h2} memakai satuan $\text{cycles/sample}$, dataset \texttt{staircase} memakai $\text{cycles/V}$, dan dataset \texttt{fruit} tidak diproses dengan FFT global karena jarak antar-sampel sangat tidak seragam.
+    \item Karena sinyal bersih sejati $s_{\text{true}}[n]$ tidak tersedia terpisah pada rekaman eksperimen, efek penyaringan dievaluasi menggunakan \textit{Roughness Ratio} ($\text{std}(\Delta y)/\text{std}(\Delta x)$), perubahan RMS, dan atenuasi daya spektral pita tinggi ($\Delta P_B$ dalam dB), bukan klaim SNR palsu.
+    \item Validasi model regresi dan klasifikasi menggunakan \texttt{GroupKFold} / \textit{leave-one-cut-out} agar tidak terjadi kebocoran informasi antar-sampel dari unit eksperimen yang sama, serta memblokir klasifikasi pada dataset \texttt{explosives} sesuai kebijakan akademik.
+\end{enumerate}
+
+\section{Ringkasan Audit Delapan Dataset dan Validasi Matematis}
+Tabel~\ref{tab:inventory} merangkum karakteristik kedelapan dataset yang diaudit oleh sistem, sedangkan Tabel~\ref{tab:mathval} mencatat hasil uji kesetaraan matematis inti di Python.
+
+\begin{table}[H]
+\centering
+\caption{Inventarisasi dan batasan domain delapan dataset electronic nose.}
+\label{tab:inventory}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllll}
+\toprule
+\textbf{Dataset} & \textbf{Sumber} & \textbf{Kanal} & \textbf{Domain / Resolusi} & \textbf{Tugas / Kebijakan} \\
+\midrule
+        01 Beef Cuts Spoilage & 12 lembar XLSX & 11 MOS (MQ) & $60\text{ s}$ (1/60 Hz) & Kualitas 1--4 \& Regresi TVC \\
+        02 Pork Adulteration & 420 file CSV & 8 MOS + suhu/RH & $2\text{ s}$ (0.5 Hz) & 7 kelas komposisi S000--S100 \\
+        03 $\mathrm{NH_3/H_2}$ Gas Mixture & 35 blok CSV & 10 kanal ternorm. & Indeks baris (cycles/sample) & Regresi Gas A \& Gas B (ppm) \\
+        04 Mixed Explosives & 420 HDF5 & 6 MOX + Temp & $1\text{ s}$ (1.0 Hz) & Mode DSP Generik (diblokir ML) \\
+        05 Polymer Vapor Array & 8 larik IDA (XLSX) & 7 sensor / IDA & $30\text{ s}$ (1/30 Hz) & Analisis siklus \& STFT (tanpa label) \\
+        06 Staircase Thermal & 99 sampel matriks & 30 MOS $\times 15 V$ & $dV=0.2\text{ V}$ (cycles/V) & Klasifikasi bau \& turunan $dR/dV$ \\
+        07 Calibration Chemicals & 419 TXT (415 valid) & 39 gas + 7 lingk. & $1\text{ s}$ (1.0 Hz) & Drift lintas-batch, Silhouette, LDA \\
+        08 Fruit \& Vegetable Async & 40 aliran asinkron & MQ4/135/TGS + NIR & Timestamp tdk seragam & Audit $\Delta t$ \& profil NIR (tanpa FFT) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Hasil verifikasi kebenaran numerik algoritma DSP terhadap acuan NumPy/SciPy (47 uji pytest lulus).}
+\label{tab:mathval}
+\begin{tabular}{lrrl}
+\toprule
+\textbf{Benchmark Matematis} & \textbf{Galat Terukur} & \textbf{Batas Toleransi} & \textbf{Status} \\
+\midrule
+Konvolusi Shift-Add vs \texttt{numpy.convolve} & $0.000\times 10^{0}$ & $1.0\times 10^{-12}$ & PASS \\
+DFT Manual $O(N^2)$ vs \texttt{numpy.fft.fft} & $4.335\times 10^{-14}$ & $1.0\times 10^{-9}$ & PASS \\
+Teorema Energi Parseval (\texttt{rel\_diff}) & $2.153\times 10^{-16}$ & $1.0\times 10^{-12}$ & PASS \\
+Pemulihan Amplitudo Sinusoid Koheren $|A - 2.5|$ & $0.000\times 10^{0}$ & $1.0\times 10^{-10}$ & PASS \\
+Rasio Residual Frekuensi Tinggi Butterworth LP & $3.107\times 10^{-5}$ & $5.0\times 10^{-2}$ & PASS \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig00_overview_8datasets.png}
+\caption{Perbandingan visual ternormalisasi pada rentang $[0,1]$ untuk tahap \textit{Raw} (abu-abu), \textit{Cleaned} (biru), dan \textit{Filtered} (hijau) dari satu sampel representatif pada kedelapan dataset.}
+\label{fig:overview8}
+\end{figure}
+
+\section{Hasil Pengolahan Sinyal Per Dataset (Sampel Representatif)}
+Ringkasan angka hasil pemrosesan sampel dari seluruh delapan dataset tercantum pada Tabel~\ref{tab:pipeline_samples}, kemudian dibahas beserta grafik 3-panel (\textit{Raw $\rightarrow$ Cleaned $\rightarrow$ Filtered}, selisih/residual, dan pengolahan lanjutan) untuk setiap dataset.
+
+\begin{table}[H]
+\centering
+\caption{Rekapitulasi metrik 4-tahap pada sampel representatif delapan dataset.}
+\label{tab:pipeline_samples}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Dataset} & \textbf{ID Sampel} & \textbf{Kanal} & \textbf{Pembersihan} & \textbf{RMS (Raw $\rightarrow$ Cln $\rightarrow$ Flt)} & \textbf{Roughness} & \textbf{Puncak Spektrum} \\
+\midrule
+        01 Beef Cuts Spoilage & \texttt{beef\_1\_Inside-Outside} & \texttt{MQ135} & 0 inv / 116 spk & 13.35 $\rightarrow$ 13.36 $\rightarrow$ 13.36 & 0.2293 & 7.508e-06 Hz \\
+        02 Pork Adulteration & \texttt{pork\_S000\_01} & \texttt{MQ2} & 0 inv / 0 spk & 195.12 $\rightarrow$ 195.12 $\rightarrow$ 195.12 & 0.3560 & 0.008333 Hz \\
+        03 $\mathrm{NH_3/H_2}$ Gas Mixture & \texttt{nh3\_h2\_block\_01\_L01} & \texttt{feature 1} & 0 inv / 0 spk & 1.12 $\rightarrow$ 1.12 $\rightarrow$ 1.12 & 0.4911 & 0.0006662 cycles/sample \\
+        04 Mixed Explosives & \texttt{explosives\_wf\_001} & \texttt{MOX1} & 0 inv / 0 spk & 37.09 $\rightarrow$ 37.09 $\rightarrow$ 37.08 & 0.3927 & 0.003333 Hz \\
+        05 Polymer Vapor Array & \texttt{polymer\_ida\_1} & \texttt{Sensor 1} & 0 inv / 11 spk & 93368.17 $\rightarrow$ 93367.96 $\rightarrow$ 93367.80 & 0.6295 & 4.386e-05 Hz \\
+        06 Staircase Thermal & \texttt{staircase\_C01\_R01} & \texttt{S01} & 0 inv / 0 spk & 0.17 $\rightarrow$ 0.17 $\rightarrow$ 0.17 & 0.9539 & 0.3333 cycles/V \\
+        07 Calibration Chemicals & \texttt{cal\_B1\_20211210-anqi-100ppm-1} & \texttt{G01} & 0 inv / 2 spk & 179.13 $\rightarrow$ 179.13 $\rightarrow$ 179.12 & 0.7998 & 0.0006859 Hz \\
+        08 Fruit \& Vegetable Async & \texttt{fruit\_apple\_mq135} & \texttt{MQ135} & 0 inv / 10 spk & 0.17 $\rightarrow$ 0.17 $\rightarrow$ 0.17 & 0.3479 & Non-FFT (Async) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Dataset 01: Beef Cuts Spoilage (\texttt{beef})}
+Sampel \texttt{beef\_1\_Inside-Outside} (\texttt{MQ135}, $N=2220$, $T_s=60\text{ s}$) memperlihatkan penurunan resistansi lambat selama 37 jam pemantauan pembusukan daging yang ditumpangi fluktuasi cepat serta 116 \textit{spike} terisolasi saat ambang MAD diatur pada $k=5.0$. Setelah pembersihan dan penghalusan Savitzky--Golay ($w=21$), rasio \textit{roughness} turun menjadi \textbf{0.2293} dengan peredaman spektral pita tinggi sebesar \textbf{-23.6 dB}. Pada evaluasi lintas potongan (\textit{leave-one-cut-out} / \texttt{GroupKFold}) untuk prediksi mikrobial TVC pada 12 potongan daging, model \texttt{Ridge} mencatat rata-rata $R^2_{\text{CV}} = 0.370$ ($\text{RMSE} = 0.892$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig01_beef_4stage.png}
+\caption{Dataset 01 (\texttt{beef}): Kiri memperlihatkan \textit{Raw $\rightarrow$ Cleaned $\rightarrow$ Filtered} (\texttt{MQ135}) dibandingkan potongan \texttt{beef\_3\_Top\_Sirloin}; tengah menunjukkan komponen yang dihapus pada tahap cleaning vs filter; kanan menunjukkan spektrum Hann dalam $\text{Hz}$.}
+\label{fig:ds_beef}
+\end{figure}
+
+\subsection{Dataset 02: Pork Adulteration (\texttt{pork})}
+Pada sampel campuran \texttt{pork\_S000\_01} vs \texttt{pork\_S100\_01} (kanal \texttt{MQ2}, $N=60$, $T_s=2\text{ s}$, $f_s=0.5\text{ Hz}$), keluaran ADC menampilkan tangga kuantisasi kasar ($\pm 1$--$3$ \textit{count}). Filter Savitzky--Golay ($w=11$) mempertahankan transien dasar sambil menekan \textit{roughness} menjadi \textbf{0.3560}. Pada domain frekuensi, resolusi bin tetap $\Delta f = 1/120\text{ Hz} \approx 0.0083\text{ Hz}$ terlepas dari \textit{zero padding}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig02_pork_4stage.png}
+\caption{Dataset 02 (\texttt{pork}): Perbandingan sinyal terkuantisasi \texttt{pork\_S000\_01} dan pembanding \texttt{pork\_S100\_01}, residual filter, dan spektrum amplitudo hingga Nyquist $0.25\text{ Hz}$.}
+\label{fig:ds_pork}
+\end{figure}
+
+\subsection{Dataset 03: Campuran Gas $\mathrm{NH_3/H_2}$ (\texttt{nh3\_h2})}
+Sampel \texttt{nh3\_h2\_block\_01\_L01} (\texttt{feature 1}, $N=1501$) tidak disertai $T_s$ terverifikasi sehingga sumbu diperlakukan sebagai indeks terurut dan spektrum dinyatakan murni dalam $\text{cycles/sample}$. Tahap cleaning memperbaiki 0 titik ekstrem tanpa merusak tepi pulsa, diikuti filter Savitzky--Golay ($w=21$, rasio \textit{roughness} \textbf{0.4911}). Regresi dua keluaran lintas kondisi campuran menghasilkan akurasi prediksi konsentrasi $R^2_{\text{NH3}} = 0.646$ dan $R^2_{\text{H2}} = 0.702$ ($\text{RMSE} = 59.68 / 54.97\text{ ppm}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig03_nh3_h2_4stage.png}
+\caption{Dataset 03 (\texttt{nh3\_h2}): Kurva pulsa blok 01 vs blok pembanding, delta pembersihan/residual, dan spektrum amplitudo dalam satuan sah $\text{cycles/sample}$.}
+\label{fig:ds_nh3}
+\end{figure}
+
+\subsection{Dataset 04: Mixed Explosives (\texttt{explosives}) -- Mode DSP Generik}
+Sampel \texttt{explosives\_wf\_001} (\texttt{MOX1}, $N=300$, $f_s=1.0\text{ Hz}$) memperlihatkan respons transien cepat pada awal paparan sebelum meluruh secara eksponensial. Pemakaian filter fasa-nol Butterworth / Savitzky--Golay ($w=15$) menjaga lokasi waktu puncak secara presisi dengan atenuasi frekuensi tinggi \textbf{-19.1 dB}. Sesuai kebijakan akademik proyek, fitur klasifikasi atau deteksi target bahan peledak diblokir pada sisi \textit{backend} dan dataset ini hanya dianalisis secara generik pada domain waktu dan frekuensi.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig04_explosives_4stage.png}
+\caption{Dataset 04 (\texttt{explosives}): Respons transien \texttt{MOX1} melewati pembersihan dan filtering, selisih antar-tahap, serta spektrum frekuensi dalam $\text{Hz}$.}
+\label{fig:ds_expl}
+\end{figure}
+
+\subsection{Dataset 05: Polymer Vapor Sensor Array (\texttt{polymer})}
+Sampel \texttt{polymer\_ida\_1} (\texttt{Sensor 1}, $N=3800$, $T_s=30\text{ s}$, durasi $31.67\text{ jam}$) memuat 47 siklus paparan uap dan pembersihan berulang. Filter Savitzky--Golay ($w=15$) menekan derau cepat di sekitar puncak siklus dengan rasio \textit{roughness} \textbf{0.6295}. Spektrum frekuensi memperlihatkan puncak dominan di frekuensi rendah akibat periodisitas siklus paparan tiap 40 menit ($1.5\text{ siklus/jam} \approx 4.17\times 10^{-4}\text{ Hz}$).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig05_polymer_4stage.png}
+\caption{Dataset 05 (\texttt{polymer}): Rekaman siklus panjang \texttt{polymer\_ida\_1}, delta cleaning/residual, dan spektrum frekuensi dalam $\text{Hz}$.}
+\label{fig:ds_poly}
+\end{figure}
+
+\subsection{Dataset 06: Staircase Thermal Modulation (\texttt{staircase})}
+Sampel \texttt{staircase\_C01\_R01} (\texttt{S01}, $N=15$) memiliki sumbu independen tegangan pemanas $V \in [2.6, 5.4]\text{ V}$ ($\Delta V=0.2\text{ V}$). Karena sumbu bukan waktu, seluruh pengolahan dijalankan pada domain tegangan: pembersihan dan Savitzky--Golay ($w=5$) mempertahankan kurva modulasi termal, Panel tengah memvisualisasikan turunan $dR/dV$ yang lebih mulus setelah filtering, dan Panel kanan menampilkan spektrum domain tegangan dalam satuan $\text{cycles/V}$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig06_staircase_4stage.png}
+\caption{Dataset 06 (\texttt{staircase}): Kurva resistansi terhadap tegangan pemanas, turunan pertama $dR/dV$, dan spektrum valid dalam satuan $\text{cycles/V}$.}
+\label{fig:ds_stair}
+\end{figure}
+
+\subsection{Dataset 07: Calibration Chemicals (\texttt{calibration}) \& Kompensasi Drift}
+Dataset kalibrasi merupakan kasus uji terpenting untuk tahap \textit{Raw $\rightarrow$ Cleaned}:
+\begin{itemize}
+    \item \textbf{Penghapusan Spike Impulsif (\texttt{cal\_B1\_20211210-anqi-100ppm-1}, kanal \texttt{G01})}: Detektor MAD ($w=7, k=5.0, \text{min\_frac}=0.01$) mendeteksi dan memperbaiki tepat \textbf{2 titik spike} sebelum memasuki Savitzky--Golay ($w=15$), sehingga puncak transien tersaring tanpa \textit{smearing}. Lantai spektrum datar di atas $\sim 0.05\text{ Hz}$ mencerminkan fenomena \textit{sample-and-hold} akuisisi data.
+    \item \textbf{Perbaikan Dropout Kode \texttt{-5000} (\texttt{cal\_B1\_20211214-siqingfunan-100ppm-1}, kanal \texttt{G01})}: Satu segmen kode saturasi singkat \texttt{-5000} berhasil direkonstruksi oleh \texttt{interpolate\_short} ($\text{RMS raw} \rightarrow \text{cleaned}$ turun/pulih menjadi 159.48 dari gangguan saturasi), sedangkan 4 rekaman lain dengan saturasi panjang (hingga 314 sampel \texttt{-5000}) dikecualikan secara otomatis oleh modul audit agar tidak mencemari pelatihan model.
+    \item \textbf{Analisis Drift Lintas-Batch \& Silhouette}: Uji klasifikasi LDA Batch 1 (Des 2021) terhadap Batch 2 (Apr 2022) membandingkan gas referensi dengan \textit{silhouette} terendah (\texttt{yichun}, $s=0.2193$, paling stabil) versus tertinggi (\texttt{Formaldehyde}, $s=0.4374$). Kompensasi rasio menggunakan \texttt{yichun} menggeser jarak sentroid lintas-batch dari 40.62 menjadi 44.26.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig07_calibration_4stage.png}
+\caption{Dataset 07 (\texttt{calibration}): Perbaikan dua spike impulsif pada \texttt{cal\_B1\_20211210-anqi-100ppm-1} [\texttt{G01}], delta pembersihan, dan Welch/FFT PSD hingga $0.50\text{ Hz}$.}
+\label{fig:ds_cal}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig08_calibration_drift_pca.png}
+\caption{Dataset 07 (\texttt{calibration}): Proyeksi PCA Batch 1 vs Batch 2 sebelum kompensasi (kiri), sesudah \textit{ratio alignment} (tengah), dan peringkat koefisien Silhouette per bahan kimia (kanan).}
+\label{fig:ds_cal_drift}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Ringkasan eksperimen klasifikasi LDA lintas-batch pada Dataset 07 (\texttt{calibration}).}
+\label{tab:cal_clf}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Protokol Eksperimen} & \textbf{$N_{\text{eval}}$} & \textbf{Akurasi} & \textbf{Balanced Acc} & \textbf{Macro F1} \\
+\midrule
+        \texttt{within\_batch\_1\_grouped\_cv} & 209 & 96.2\% & 96.1\% & 96.2\% \\
+        \texttt{within\_batch\_2\_grouped\_cv} & 209 & 89.0\% & 89.0\% & 89.0\% \\
+        \texttt{batch1\_to\_batch2\_raw} & 125 & 21.6\% & 21.4\% & 12.5\% \\
+        \texttt{batch1\_to\_batch2\_filtered\_nocomp} & 125 & 12.8\% & 12.7\% & 8.0\% \\
+        \texttt{batch1\_to\_batch2\_ratio\_low\_sil(yichun)} & 125 & 10.4\% & 10.3\% & 5.7\% \\
+        \texttt{batch1\_to\_batch2\_ratio\_high\_sil(silvyixi)} & 125 & 7.2\% & 7.1\% & 3.4\% \\
+        \texttt{batch2\_to\_batch1\_filtered\_nocomp} & 209 & 23.0\% & 23.0\% & 17.2\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dataset 08: Fruit \& Vegetable Asynchronous (\texttt{fruit})}
+Sampel gas \texttt{fruit\_apple\_mq135} ($N=1230$) direkam dengan \textit{timestamp} asinkron yang terpisah dalam sesi-sesi pendek. Hasil audit interval antar-baris $\Delta t$ (Panel tengah Gambar~\ref{fig:ds_fruit}) membuktikan sebaran sangat tidak seragam (dari puluhan detik hingga jeda puluhan jam antar-sesi, nilai maksimum mencapai $\approx 2.55\times 10^5\text{ s}$). Oleh sebab itu, FFT global bernilai $\text{Hz}$ diblokir pada sistem, sementara tahap cleaning tetap dapat membersihkan pencilan sepanjang urutan sampel dan Panel kanan menampilkan profil 6-kanal optik AS7263 NIR (\texttt{fruit\_apple\_as7263\_nir}) sebagai fitur non-temporal.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig09_fruit_async_nir.png}
+\caption{Dataset 08 (\texttt{fruit}): Kiri menampilkan sinyal \texttt{fruit\_apple\_mq135} pada sumbu waktu aslinya; tengah menunjukkan sebaran $\Delta t$ logaritmik antar-sampel yang tidak seragam; kanan menampilkan profil optik 6-kanal AS7263 NIR (tanpa FFT global).}
+\label{fig:ds_fruit}
+\end{figure}
+
+\section{Kesimpulan}
+Implementasi rantai empat tahap \textit{Raw $\rightarrow$ Cleaned $\rightarrow$ Filtered $\rightarrow$ Process} berhasil memisahkan artefak impulsif/saturasi dari penyaringan digital secara konsisten di seluruh delapan keluarga dataset electronic nose:
+\begin{enumerate}
+    \item Pembersihan non-destruktif berbasis MAD/Hampel dan interpolasi kode \texttt{-5000} mencegah efek \textit{smearing} sebelum sinyal masuk ke filter Savitzky--Golay maupun Butterworth fasa-nol.
+    \item Seluruh batasan fisis dan metodologis (penggunaan $\text{cycles/sample}$, $\text{cycles/V}$, pemblokiran FFT global pada aliran asinkron \texttt{fruit}, pemblokiran ML pada \texttt{explosives}, serta validasi silang berkelompok \texttt{GroupKFold}) terbukti terjaga dan lolos 47 uji regresi otomatis.
+\end{enumerate}
+
+\end{document}

@@ -1,0 +1,156 @@
+{
+  "calibration_selection": {
+    "lowest_silhouette": {
+      "chemical_key": "yichun",
+      "chemical": "Ethanol",
+      "n_total": 21,
+      "n_batch1": 15,
+      "n_batch2": 6,
+      "silhouette": 0.1732783747780383,
+      "status": "valid",
+      "reason": "",
+      "space": "standardized_features"
+    },
+    "highest_silhouette": {
+      "chemical_key": "silvyixi",
+      "chemical": "Tetrachloroethylene",
+      "n_total": 21,
+      "n_batch1": 15,
+      "n_batch2": 6,
+      "silhouette": 0.49452746024495536,
+      "status": "valid",
+      "reason": "",
+      "space": "standardized_features"
+    },
+    "n_source": 209,
+    "n_target_cal": 84,
+    "n_target_eval": 125
+  },
+  "mean_silhouette_eval_before": 0.36503674219396715,
+  "mean_silhouette_eval_after_ratio_low": 0.3590001787746373,
+  "centroid_before": {
+    "global_centroid_distance": 40.700309083490076,
+    "mean_per_chemical_centroid_distance": 45.65687295302631,
+    "per_chemical": [
+      {
+        "chemical_key": "anqi",
+        "centroid_distance": 92.84780105825914
+      },
+      {
+        "chemical_key": "ben",
+        "centroid_distance": 43.21198204139014
+      },
+      {
+        "chemical_key": "bingtong",
+        "centroid_distance": 70.32763771226062
+      },
+      {
+        "chemical_key": "jiaben",
+        "centroid_distance": 35.72715536035891
+      },
+      {
+        "chemical_key": "jiaquan",
+        "centroid_distance": 44.28408350307609
+      },
+      {
+        "chemical_key": "silvyixi",
+        "centroid_distance": 54.18780180661718
+      },
+      {
+        "chemical_key": "siqingfunan",
+        "centroid_distance": 36.371518696938914
+      },
+      {
+        "chemical_key": "yibingcun",
+        "centroid_distance": 20.296632063678985
+      },
+      {
+        "chemical_key": "yichun",
+        "centroid_distance": 65.84488309977975
+      },
+      {
+        "chemical_key": "yiquan",
+        "centroid_distance": 40.24472022735435
+      },
+      {
+        "chemical_key": "yisuan",
+        "centroid_distance": 29.713384638009313
+      },
+      {
+        "chemical_key": "yisuanyizhi",
+        "centroid_distance": 46.591955977454816
+      },
+      {
+        "chemical_key": "zhengdingan",
+        "centroid_distance": 32.0083207281171
+      },
+      {
+        "chemical_key": "zhengjiwan",
+        "centroid_distance": 27.538344429072993
+      }
+    ]
+  },
+  "centroid_after_ratio_low": {
+    "global_centroid_distance": 44.24702912342534,
+    "mean_per_chemical_centroid_distance": 48.67807654736781,
+    "per_chemical": [
+      {
+        "chemical_key": "anqi",
+        "centroid_distance": 64.23364010326848
+      },
+      {
+        "chemical_key": "ben",
+        "centroid_distance": 46.40281863328815
+      },
+      {
+        "chemical_key": "bingtong",
+        "centroid_distance": 69.60806426556704
+      },
+      {
+        "chemical_key": "jiaben",
+        "centroid_distance": 44.09765631872466
+      },
+      {
+        "chemical_key": "jiaquan",
+        "centroid_distance": 49.21175309715253
+      },
+      {
+        "chemical_key": "silvyixi",
+        "centroid_distance": 67.90760330722091
+      },
+      {
+        "chemical_key": "siqingfunan",
+        "centroid_distance": 39.32973603038731
+      },
+      {
+        "chemical_key": "yibingcun",
+        "centroid_distance": 23.416690696128363
+      },
+      {
+        "chemical_key": "yichun",
+        "centroid_distance": 64.15936397887285
+      },
+      {
+        "chemical_key": "yiquan",
+        "centroid_distance": 43.076848298751976
+      },
+      {
+        "chemical_key": "yisuan",
+        "centroid_distance": 43.88905113262697
+      },
+      {
+        "chemical_key": "yisuanyizhi",
+        "centroid_distance": 46.01243995639102
+      },
+      {
+        "chemical_key": "zhengdingan",
+        "centroid_distance": 43.297045829850475
+      },
+      {
+        "chemical_key": "zhengjiwan",
+        "centroid_distance": 36.850360014918515
+      }
+    ]
+  },
+  "exported_at": "2026-11-30T06:10:48.039933"
+}

@@ -1,0 +1,15 @@
+chemical_key,chemical,n_total,n_batch1,n_batch2,silhouette,status,reason,space
+yichun,Ethanol,30,15,15,0.21843835063233824,valid,,standardized_features
+siqingfunan,Tetrahydrofuran,30,15,15,0.22114348296979597,valid,,standardized_features
+yibingcun,Isopropanol (2-Propanol),30,15,15,0.23617645036901574,valid,,standardized_features
+zhengjiwan,n-Hexane,30,15,15,0.2474678021627467,valid,,standardized_features
+bingtong,Acetone,30,15,15,0.3036608430093927,valid,,standardized_features
+yisuanyizhi,Ethyl acetate,29,14,15,0.32210485141092,valid,,standardized_features
+yiquan,Acetaldehyde,29,15,14,0.33575494359304237,valid,,standardized_features
+ben,Benzene,30,15,15,0.3396209429030764,valid,,standardized_features
+anqi,Ammonia,30,15,15,0.3511514383508338,valid,,standardized_features
+yisuan,Acetic acid,30,15,15,0.37844484281304575,valid,,standardized_features
+zhengdingan,n-Butylamine,30,15,15,0.38018758488405074,valid,,standardized_features
+silvyixi,Tetrachloroethylene,30,15,15,0.38995522988184333,valid,,standardized_features
+jiaben,Toluene,30,15,15,0.4303469058211318,valid,,standardized_features
+jiaquan,Formaldehyde,30,15,15,0.4408769206648372,valid,,standardized_features

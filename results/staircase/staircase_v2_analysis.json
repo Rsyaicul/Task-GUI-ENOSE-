@@ -1,0 +1,48 @@
+{
+  "dataset_id": "staircase",
+  "status": "OK",
+  "n_recordings": 99,
+  "n_valid": 99,
+  "recommended_filter": "gaussian",
+  "filter_reason": "Filter terpilih 'gaussian' untuk staircase/S01 (N=15, sumbu=heater_voltage): reduksi kekasaran derau 53.13%, preservasi puncak 0.8586, preservasi AUC 1.0.",
+  "pca_explained_variance": [
+    0.5048412812765022,
+    0.14516969210796957,
+    0.10488102095227587
+  ],
+  "specific_analysis": {
+    "dataset_id": "staircase",
+    "summary_title": "Staircase Heater Voltage Modulation (dR/dV & cycles/V)",
+    "voltage_grid_V": [
+      2.6,
+      2.8,
+      3.0,
+      3.2,
+      3.4,
+      3.6,
+      3.8,
+      4.0,
+      4.2,
+      4.4,
+      4.6,
+      4.8,
+      5.0,
+      5.2,
+      5.4
+    ],
+    "sample_recording": "staircase_C01_R01",
+    "dR_dV_max_abs": 0.51645842793996,
+    "d2R_dV2_max_abs": 1.3507742814410062,
+    "peak_cycle_per_V": 0.3333333333333333,
+    "grouped_cv_11_classes": {
+      "accuracy": 0.9595959595959596,
+      "f1_macro": 0.9595646871188667
+    }
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\staircase\\figures\\staircase_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\staircase\\figures\\staircase_spectrum.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\staircase\\figures\\staircase_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:11.705894"
+}

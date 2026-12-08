@@ -1,0 +1,392 @@
+{
+  "dataset_id": "fruit",
+  "status": "OK",
+  "n_recordings": 40,
+  "n_valid": 40,
+  "recommended_filter": "savgol",
+  "filter_reason": "Filter terpilih 'savgol' untuk fruit/NIR_B1 (N=231, sumbu=timestamp): reduksi kekasaran derau 93.0%, preservasi puncak 0.8016, preservasi AUC 0.9407.",
+  "pca_explained_variance": [
+    0.6052359342990868,
+    0.3777722288214396,
+    0.016991836879473515
+  ],
+  "specific_analysis": {
+    "dataset_id": "fruit",
+    "summary_title": "Fruits & Vegetables Asynchronous Timestamp & Modality Alignment Audit",
+    "doc_info": {
+      "n_streams": 40,
+      "n_commodities": 10,
+      "n_shared_samples": 69,
+      "n_label_conflicts": 65
+    },
+    "streams": [
+      {
+        "recording_id": "fruit_apple_as7263_nir",
+        "commodity": "Apple",
+        "sensor": "AS7263_NIR",
+        "n_samples": 231,
+        "median_dt_s": 722.0,
+        "max_dt_s": 254935.0,
+        "n_gaps_gt_1800s": 29
+      },
+      {
+        "recording_id": "fruit_apple_mq135",
+        "commodity": "Apple",
+        "sensor": "MQ135",
+        "n_samples": 1230,
+        "median_dt_s": 68.0,
+        "max_dt_s": 254640.0,
+        "n_gaps_gt_1800s": 28
+      },
+      {
+        "recording_id": "fruit_apple_mq4",
+        "commodity": "Apple",
+        "sensor": "MQ4",
+        "n_samples": 1237,
+        "median_dt_s": 68.0,
+        "max_dt_s": 254638.0,
+        "n_gaps_gt_1800s": 29
+      },
+      {
+        "recording_id": "fruit_apple_tgs2602",
+        "commodity": "Apple",
+        "sensor": "TGS2602",
+        "n_samples": 1221,
+        "median_dt_s": 67.0,
+        "max_dt_s": 254658.0,
+        "n_gaps_gt_1800s": 28
+      },
+      {
+        "recording_id": "fruit_banana_as7263_nir",
+        "commodity": "Banana",
+        "sensor": "AS7263_NIR",
+        "n_samples": 177,
+        "median_dt_s": 417.5,
+        "max_dt_s": 83989.0,
+        "n_gaps_gt_1800s": 15
+      },
+      {
+        "recording_id": "fruit_banana_mq135",
+        "commodity": "Banana",
+        "sensor": "MQ135",
+        "n_samples": 1068,
+        "median_dt_s": 65.0,
+        "max_dt_s": 83665.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_banana_mq4",
+        "commodity": "Banana",
+        "sensor": "MQ4",
+        "n_samples": 1078,
+        "median_dt_s": 65.0,
+        "max_dt_s": 83664.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_banana_tgs2602",
+        "commodity": "Banana",
+        "sensor": "TGS2602",
+        "n_samples": 1063,
+        "median_dt_s": 65.0,
+        "max_dt_s": 83665.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_mango_as7263_nir",
+        "commodity": "Mango",
+        "sensor": "AS7263_NIR",
+        "n_samples": 104,
+        "median_dt_s": 768.0,
+        "max_dt_s": 104509.0,
+        "n_gaps_gt_1800s": 19
+      },
+      {
+        "recording_id": "fruit_mango_mq135",
+        "commodity": "Mango",
+        "sensor": "MQ135",
+        "n_samples": 586,
+        "median_dt_s": 69.0,
+        "max_dt_s": 104235.0,
+        "n_gaps_gt_1800s": 16
+      },
+      {
+        "recording_id": "fruit_mango_mq4",
+        "commodity": "Mango",
+        "sensor": "MQ4",
+        "n_samples": 595,
+        "median_dt_s": 69.0,
+        "max_dt_s": 104238.0,
+        "n_gaps_gt_1800s": 16
+      },
+      {
+        "recording_id": "fruit_mango_tgs2602",
+        "commodity": "Mango",
+        "sensor": "TGS2602",
+        "n_samples": 583,
+        "median_dt_s": 69.0,
+        "max_dt_s": 104232.0,
+        "n_gaps_gt_1800s": 16
+      },
+      {
+        "recording_id": "fruit_orange_as7263_nir",
+        "commodity": "Orange",
+        "sensor": "AS7263_NIR",
+        "n_samples": 225,
+        "median_dt_s": 995.5,
+        "max_dt_s": 248534.0,
+        "n_gaps_gt_1800s": 48
+      },
+      {
+        "recording_id": "fruit_orange_mq135",
+        "commodity": "Orange",
+        "sensor": "MQ135",
+        "n_samples": 1330,
+        "median_dt_s": 68.0,
+        "max_dt_s": 169658.0,
+        "n_gaps_gt_1800s": 39
+      },
+      {
+        "recording_id": "fruit_orange_mq4",
+        "commodity": "Orange",
+        "sensor": "MQ4",
+        "n_samples": 1339,
+        "median_dt_s": 68.0,
+        "max_dt_s": 169661.0,
+        "n_gaps_gt_1800s": 39
+      },
+      {
+        "recording_id": "fruit_orange_tgs2602",
+        "commodity": "Orange",
+        "sensor": "TGS2602",
+        "n_samples": 1321,
+        "median_dt_s": 68.0,
+        "max_dt_s": 169644.0,
+        "n_gaps_gt_1800s": 39
+      },
+      {
+        "recording_id": "fruit_strawberry_as7263_nir",
+        "commodity": "Strawberry",
+        "sensor": "AS7263_NIR",
+        "n_samples": 20,
+        "median_dt_s": 824.0,
+        "max_dt_s": 89211.0,
+        "n_gaps_gt_1800s": 1
+      },
+      {
+        "recording_id": "fruit_strawberry_mq135",
+        "commodity": "Strawberry",
+        "sensor": "MQ135",
+        "n_samples": 131,
+        "median_dt_s": 65.0,
+        "max_dt_s": 88754.0,
+        "n_gaps_gt_1800s": 1
+      },
+      {
+        "recording_id": "fruit_strawberry_mq4",
+        "commodity": "Strawberry",
+        "sensor": "MQ4",
+        "n_samples": 132,
+        "median_dt_s": 65.0,
+        "max_dt_s": 88690.0,
+        "n_gaps_gt_1800s": 1
+      },
+      {
+        "recording_id": "fruit_strawberry_tgs2602",
+        "commodity": "Strawberry",
+        "sensor": "TGS2602",
+        "n_samples": 131,
+        "median_dt_s": 65.0,
+        "max_dt_s": 88755.0,
+        "n_gaps_gt_1800s": 1
+      },
+      {
+        "recording_id": "fruit_bellpepper_as7263_nir",
+        "commodity": "Bellpepper",
+        "sensor": "AS7263_NIR",
+        "n_samples": 53,
+        "median_dt_s": 740.5,
+        "max_dt_s": 132347.0,
+        "n_gaps_gt_1800s": 22
+      },
+      {
+        "recording_id": "fruit_bellpepper_mq135",
+        "commodity": "Bellpepper",
+        "sensor": "MQ135",
+        "n_samples": 221,
+        "median_dt_s": 69.0,
+        "max_dt_s": 132135.0,
+        "n_gaps_gt_1800s": 21
+      },
+      {
+        "recording_id": "fruit_bellpepper_mq4",
+        "commodity": "Bellpepper",
+        "sensor": "MQ4",
+        "n_samples": 220,
+        "median_dt_s": 69.0,
+        "max_dt_s": 132134.0,
+        "n_gaps_gt_1800s": 21
+      },
+      {
+        "recording_id": "fruit_bellpepper_tgs2602",
+        "commodity": "Bellpepper",
+        "sensor": "TGS2602",
+        "n_samples": 219,
+        "median_dt_s": 69.0,
+        "max_dt_s": 132135.0,
+        "n_gaps_gt_1800s": 21
+      },
+      {
+        "recording_id": "fruit_carrot_as7263_nir",
+        "commodity": "Carrot",
+        "sensor": "AS7263_NIR",
+        "n_samples": 96,
+        "median_dt_s": 964.0,
+        "max_dt_s": 88708.0,
+        "n_gaps_gt_1800s": 18
+      },
+      {
+        "recording_id": "fruit_carrot_mq135",
+        "commodity": "Carrot",
+        "sensor": "MQ135",
+        "n_samples": 596,
+        "median_dt_s": 69.0,
+        "max_dt_s": 88372.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_carrot_mq4",
+        "commodity": "Carrot",
+        "sensor": "MQ4",
+        "n_samples": 599,
+        "median_dt_s": 69.0,
+        "max_dt_s": 88369.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_carrot_tgs2602",
+        "commodity": "Carrot",
+        "sensor": "TGS2602",
+        "n_samples": 593,
+        "median_dt_s": 69.0,
+        "max_dt_s": 88372.0,
+        "n_gaps_gt_1800s": 12
+      },
+      {
+        "recording_id": "fruit_cucumber_as7263_nir",
+        "commodity": "Cucumber",
+        "sensor": "AS7263_NIR",
+        "n_samples": 30,
+        "median_dt_s": 305.0,
+        "max_dt_s": 140671.0,
+        "n_gaps_gt_1800s": 7
+      },
+      {
+        "recording_id": "fruit_cucumber_mq135",
+        "commodity": "Cucumber",
+        "sensor": "MQ135",
+        "n_samples": 123,
+        "median_dt_s": 68.0,
+        "max_dt_s": 140328.0,
+        "n_gaps_gt_1800s": 7
+      },
+      {
+        "recording_id": "fruit_cucumber_mq4",
+        "commodity": "Cucumber",
+        "sensor": "MQ4",
+        "n_samples": 124,
+        "median_dt_s": 68.0,
+        "max_dt_s": 140328.0,
+        "n_gaps_gt_1800s": 7
+      },
+      {
+        "recording_id": "fruit_cucumber_tgs2602",
+        "commodity": "Cucumber",
+        "sensor": "TGS2602",
+        "n_samples": 123,
+        "median_dt_s": 69.0,
+        "max_dt_s": 140327.0,
+        "n_gaps_gt_1800s": 7
+      },
+      {
+        "recording_id": "fruit_potato_as7263_nir",
+        "commodity": "Potato",
+        "sensor": "AS7263_NIR",
+        "n_samples": 57,
+        "median_dt_s": 737.5,
+        "max_dt_s": 176511.0,
+        "n_gaps_gt_1800s": 26
+      },
+      {
+        "recording_id": "fruit_potato_mq135",
+        "commodity": "Potato",
+        "sensor": "MQ135",
+        "n_samples": 251,
+        "median_dt_s": 68.0,
+        "max_dt_s": 176296.0,
+        "n_gaps_gt_1800s": 26
+      },
+      {
+        "recording_id": "fruit_potato_mq4",
+        "commodity": "Potato",
+        "sensor": "MQ4",
+        "n_samples": 255,
+        "median_dt_s": 69.0,
+        "max_dt_s": 176296.0,
+        "n_gaps_gt_1800s": 26
+      },
+      {
+        "recording_id": "fruit_potato_tgs2602",
+        "commodity": "Potato",
+        "sensor": "TGS2602",
+        "n_samples": 247,
+        "median_dt_s": 68.5,
+        "max_dt_s": 176296.0,
+        "n_gaps_gt_1800s": 26
+      },
+      {
+        "recording_id": "fruit_tomato_as7263_nir",
+        "commodity": "Tomato",
+        "sensor": "AS7263_NIR",
+        "n_samples": 40,
+        "median_dt_s": 865.0,
+        "max_dt_s": 121610.0,
+        "n_gaps_gt_1800s": 17
+      },
+      {
+        "recording_id": "fruit_tomato_mq135",
+        "commodity": "Tomato",
+        "sensor": "MQ135",
+        "n_samples": 175,
+        "median_dt_s": 69.0,
+        "max_dt_s": 121335.0,
+        "n_gaps_gt_1800s": 17
+      },
+      {
+        "recording_id": "fruit_tomato_mq4",
+        "commodity": "Tomato",
+        "sensor": "MQ4",
+        "n_samples": 176,
+        "median_dt_s": 69.0,
+        "max_dt_s": 121322.0,
+        "n_gaps_gt_1800s": 17
+      },
+      {
+        "recording_id": "fruit_tomato_tgs2602",
+        "commodity": "Tomato",
+        "sensor": "TGS2602",
+        "n_samples": 174,
+        "median_dt_s": 69.0,
+        "max_dt_s": 121337.0,
+        "n_gaps_gt_1800s": 17
+      }
+    ],
+    "global_fft_enabled": false,
+    "fusion_policy": "Feature-level fusion only on verified sample_id+label matches; zero raw timeline interpolation."
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\fruit\\figures\\fruit_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\fruit\\figures\\fruit_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:12.504036"
+}

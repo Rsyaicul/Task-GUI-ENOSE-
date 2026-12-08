@@ -1,0 +1,31 @@
+{
+  "dataset_id": "beef",
+  "recording_id": "beef_1_Inside-Outside",
+  "channel": "MQ135",
+  "method": "savgol",
+  "params": {
+    "window": 21,
+    "polyorder": 2,
+    "boundary": "odd"
+  },
+  "metrics": {
+    "noise_reduction_pct": 93.71,
+    "peak_preservation": 0.9994,
+    "auc_preservation": 1.0,
+    "slope_preservation": 0.1419,
+    "residual_rmse": 0.19543484069792338,
+    "delay_samples": 0.0,
+    "time_ms": 0.845,
+    "score": 0.9507,
+    "rms_raw": 13.348482666749224,
+    "rms_filtered": 13.346891894120422,
+    "std_raw": 1.1007185243117363,
+    "std_filtered": 1.0812483503451134,
+    "roughness_ratio": 0.0629,
+    "peak_shift_samples": 7,
+    "peak_amplitude_change_pct": -0.06,
+    "auc_change_pct": -0.003,
+    "n_valid": 2220
+  },
+  "exported_at": "2026-11-30T15:30:24.040730"
+}

@@ -1,0 +1,59 @@
+dataset_id,recording_id,channel,n_samples,axis_type,method,noise_reduction_pct,peak_preservation,auc_preservation,slope_preservation,residual_rmse,score,is_recommended
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,gaussian,89.14,0.9754,0.9992,0.6382,0.9566958219327674,0.9409,True
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,savgol,86.99,0.9965,0.9994,0.6343,0.8495059490961017,0.9379,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,moving_average,87.5,0.9733,0.9991,0.576,1.1043183725631804,0.9325,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,butterworth,83.69,0.9991,0.9995,0.8503,0.506927383885438,0.9248,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,fir_lowpass,83.32,0.9996,0.9996,0.8575,0.5141072489241224,0.9233,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,median,53.1,0.9922,0.9988,1.0,0.46986046581811947,0.785,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,hampel,9.01,1.0,0.9997,1.0,0.23976682345485065,0.5898,False
+calibration,cal_B1_20211210-anqi-100ppm-1,G01,1458,time,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,gaussian,97.76,0.9843,1.0,0.1275,0.18501775318293423,0.9655,True
+beef,beef_1_Inside-Outside,MQ135,2220,time,butterworth,95.2,1.0173,1.0,0.1991,0.17017546669478353,0.9551,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,fir_lowpass,95.08,1.0241,1.0,0.1979,0.17252055175961858,0.9523,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,savgol,93.71,0.9994,1.0,0.1419,0.19543484069792338,0.9507,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,moving_average,92.33,0.9858,1.0,0.1055,0.20018099638980003,0.9399,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,median,66.3,1.0,0.9971,0.8629,0.1712143959174268,0.8294,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,hampel,26.99,1.0,0.9969,1.0,0.13234714113181953,0.6566,False
+beef,beef_1_Inside-Outside,MQ135,2220,time,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+pork,pork_S000_01,MQ2,60,time,butterworth,93.79,0.8697,0.9975,0.3698,0.41884621404571487,0.8538,True
+pork,pork_S000_01,MQ2,60,time,fir_lowpass,94.52,0.7908,0.9842,0.3377,0.42616135137189803,0.8287,False
+pork,pork_S000_01,MQ2,60,time,gaussian,91.97,0.7964,1.0,0.2541,0.43119302818810934,0.8219,False
+pork,pork_S000_01,MQ2,60,time,savgol,85.93,0.8766,1.0009,0.4228,0.4156528022136163,0.8215,False
+pork,pork_S000_01,MQ2,60,time,moving_average,87.0,0.7857,1.0,0.1429,0.5569596768462259,0.7728,False
+pork,pork_S000_01,MQ2,60,time,median,40.44,0.75,1.0711,1.0,0.4472135954999579,0.5554,False
+pork,pork_S000_01,MQ2,60,time,hampel,11.41,1.0,1.0267,1.0,0.22360679774997896,0.5527,False
+pork,pork_S000_01,MQ2,60,time,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,gaussian,94.29,0.9964,0.9999,0.5254,0.000815189735376548,0.971,True
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,savgol,92.08,0.998,1.0,0.5726,0.0009491006596365537,0.9612,False
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,moving_average,91.28,0.997,0.9999,0.5152,0.000980101663047371,0.9572,False
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,median,37.19,0.9963,1.0,1.0,0.0004842626626625595,0.7149,False
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,hampel,0.99,1.0,1.0,1.0,0.00010642266117448481,0.5542,False
+nh3_h2,nh3_h2_block_01_L01,feature 1,1501,sample_index,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+explosives,explosives_wf_001,MOX1,300,time,gaussian,97.5,0.966,0.9988,0.3614,1.0957391280414994,0.9667,True
+explosives,explosives_wf_001,MOX1,300,time,butterworth,94.75,0.9841,0.9993,0.3801,1.0249197642296881,0.9606,False
+explosives,explosives_wf_001,MOX1,300,time,fir_lowpass,94.62,0.9851,0.9994,0.3901,1.0403353162897797,0.9602,False
+explosives,explosives_wf_001,MOX1,300,time,savgol,93.09,0.9697,0.9987,0.4161,1.1771246729628961,0.947,False
+explosives,explosives_wf_001,MOX1,300,time,moving_average,91.41,0.9607,0.9987,0.4,1.1840421964039176,0.9367,False
+explosives,explosives_wf_001,MOX1,300,time,median,54.57,0.9851,0.9981,1.0,1.011599393699568,0.7799,False
+explosives,explosives_wf_001,MOX1,300,time,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+explosives,explosives_wf_001,MOX1,300,time,hampel,0.0,1.0,1.0,1.0,0.0,0.55,False
+staircase,staircase_C01_R01,S01,15,heater_voltage,gaussian,53.13,0.8586,1.0,0.5625,0.029478686407465638,0.6731,True
+staircase,staircase_C01_R01,S01,15,heater_voltage,moving_average,36.14,0.9705,1.0,0.7481,0.012873130926598133,0.6716,False
+staircase,staircase_C01_R01,S01,15,heater_voltage,savgol,19.51,1.0207,1.0034,0.8834,0.005760608928903857,0.6164,False
+staircase,staircase_C01_R01,S01,15,heater_voltage,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+staircase,staircase_C01_R01,S01,15,heater_voltage,hampel,0.0,1.0,1.0,1.0,0.0,0.55,False
+staircase,staircase_C01_R01,S01,15,heater_voltage,median,0.0,0.9717,0.9974,1.0,0.0029679966527220085,0.5334,False
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,savgol,93.0,0.8016,0.9407,0.1277,10.388763710318829,0.8167,True
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,gaussian,96.1,0.6936,0.9365,0.0683,9.188476338785327,0.8061,False
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,moving_average,91.26,0.7054,0.9319,0.1098,10.474919601778666,0.7772,False
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,median,61.1,0.8148,0.9943,0.5694,8.165075261626946,0.7071,False
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,hampel,19.01,1.0,1.0087,0.6528,7.9587603107904314,0.574,False
+fruit,fruit_apple_as7263_nir,NIR_B1,231,timestamp,raw,0.0,1.0,1.0,1.0,0.0,0.55,False
+polymer,polymer_ida_1,Sensor 1,3800,time,gaussian,89.55,0.9587,0.9996,0.3046,179.4734760952727,0.9306,True
+polymer,polymer_ida_1,Sensor 1,3800,time,savgol,87.17,1.0151,0.9998,0.2602,198.0708348666033,0.9268,False
+polymer,polymer_ida_1,Sensor 1,3800,time,moving_average,87.4,0.9695,0.9996,0.2445,214.25386916218798,0.9223,False
+polymer,polymer_ida_1,Sensor 1,3800,time,butterworth,80.41,1.0151,0.9998,0.4518,120.62730383436758,0.9007,False
+polymer,polymer_ida_1,Sensor 1,3800,time,fir_lowpass,79.81,1.0222,0.9998,0.4472,125.1338880979216,0.8956,False
+polymer,polymer_ida_1,Sensor 1,3800,time,median,17.67,0.9825,0.9997,1.0,43.70545453840897,0.6218,False
+polymer,polymer_ida_1,Sensor 1,3800,time,hampel,1.65,1.0,0.9999,1.0,16.295457749711325,0.5565,False
+polymer,polymer_ida_1,Sensor 1,3800,time,raw,0.0,1.0,1.0,1.0,0.0,0.55,False

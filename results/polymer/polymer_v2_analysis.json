@@ -1,0 +1,99 @@
+{
+  "dataset_id": "polymer",
+  "status": "OK",
+  "n_recordings": 8,
+  "n_valid": 8,
+  "recommended_filter": "gaussian",
+  "filter_reason": "Filter terpilih 'gaussian' untuk polymer/Sensor 1 (N=3800, sumbu=time): reduksi kekasaran derau 89.55%, preservasi puncak 0.9587, preservasi AUC 0.9996.",
+  "pca_explained_variance": [
+    0.5095046066957775,
+    0.3041784618852096,
+    0.15447687198166696
+  ],
+  "specific_analysis": {
+    "dataset_id": "polymer",
+    "summary_title": "Polymer Conductive Array Waveforms (8 IDA Devices x 7 Sensors x 3800 Steps)",
+    "arrays": [
+      {
+        "array_id": "polymer_ida_1",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 90768.928,
+        "s1_median_ohm": 92965.29,
+        "s1_max_ohm": 104465.179,
+        "mean_all_sensors": 129722.30306430827
+      },
+      {
+        "array_id": "polymer_ida_2",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 12490.152,
+        "s1_median_ohm": 13047.843,
+        "s1_max_ohm": 29820.994,
+        "mean_all_sensors": 25051.14310450376
+      },
+      {
+        "array_id": "polymer_ida_3",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 1610.358,
+        "s1_median_ohm": 1630.0004,
+        "s1_max_ohm": 2313.7743,
+        "mean_all_sensors": 1038.6732305515038
+      },
+      {
+        "array_id": "polymer_ida_4",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 24481.079,
+        "s1_median_ohm": 40693.3715,
+        "s1_max_ohm": 67967.842,
+        "mean_all_sensors": 26679.515764996242
+      },
+      {
+        "array_id": "polymer_ida_5",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 9816.404,
+        "s1_median_ohm": 17727.135499999997,
+        "s1_max_ohm": 25128.235,
+        "mean_all_sensors": 4258.954880038721
+      },
+      {
+        "array_id": "polymer_ida_6",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 4410.888,
+        "s1_median_ohm": 4435.2180499999995,
+        "s1_max_ohm": 4540.0742,
+        "mean_all_sensors": 3826.7532916127816
+      },
+      {
+        "array_id": "polymer_ida_7",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 14852.859,
+        "s1_median_ohm": 16026.176,
+        "s1_max_ohm": 19841.654,
+        "mean_all_sensors": 6211.381393684211
+      },
+      {
+        "array_id": "polymer_ida_8",
+        "n_samples": 3800,
+        "n_sensors": 7,
+        "s1_min_ohm": 21569.487,
+        "s1_median_ohm": 22148.932,
+        "s1_max_ohm": 31158.709,
+        "mean_all_sensors": 22718.731417357143
+      }
+    ],
+    "label_mapping_status": "no_analyte_or_conc_columns_in_xlsx",
+    "note": "Sheet 'Raw Data' menyediakan 8 array resistansi mentah tanpa kolom analit/konsentrasi; klasifikasi & regresi dinonaktifkan."
+  },
+  "figures": [
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\polymer\\figures\\polymer_signal_filter_comparison.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\polymer\\figures\\polymer_spectrum.png",
+    "D:\\TUGAS KULIAH\\SMST 3\\SPS\\olah datasheet\\Datasets\\1ENose\\ENose_SPS_Project\\results\\polymer\\figures\\polymer_pca_scores.png"
+  ],
+  "exported_at": "2026-11-30T10:31:13.787684"
+}

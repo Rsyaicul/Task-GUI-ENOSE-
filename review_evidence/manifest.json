@@ -1,0 +1,117 @@
+{
+  "project": "E-NOSE SIGNAL LAB",
+  "version": "1.0.0",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python_version": "3.14.3",
+  "libraries": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.2.0"
+  },
+  "rustc_version": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "cargo_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "rust_gui_library": "eframe 0.29.1 + egui 0.29.1 + egui_plot 0.29.0 (native alternative to Qt/cxx-qt)",
+  "dataset_zip_hashes": {
+    "data.zip": "4e165d7bc95ccb68505b0664b24561c10f7ea0b32508f92101c33505c1d91718",
+    "code.zip": "02e8156bcb27fa176b59decffea56ee0538a76f8c1330ba5e8a45013009e455d"
+  },
+  "config": {
+    "project": {
+      "name": "E-NOSE SIGNAL LAB",
+      "version": "1.0.0",
+      "pipeline_version": "1.0.0",
+      "random_seed": 42
+    },
+    "paths": {
+      "dataset_zip_dir": "../Calibration chemicals selection for electronic noses based on Silhouette coefficient",
+      "raw_dir": "dataset/raw/data_extracted/data/dataset",
+      "results_dir": "results",
+      "cache_dir": "results/cache"
+    },
+    "dataset": {
+      "numeric_col_start": 5,
+      "numeric_col_stop": 51,
+      "saturation_code": -5000.0,
+      "saturation_tol": 1.0
+    },
+    "phases": {
+      "preparation_end": 120,
+      "baseline_start": 120,
+      "baseline_end": 180,
+      "exposure_start": 181,
+      "exposure_end": 541,
+      "steady_state_tail": 40
+    },
+    "preprocessing": {
+      "baseline_method": "difference",
+      "relative_min_abs_baseline": 1e-06
+    },
+    "filters": {
+      "moving_average_windows": [
+        5,
+        11,
+        21,
+        41
+      ],
+      "median_windows": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "hampel_window": 11,
+      "hampel_threshold": 3.0,
+      "savgol_windows": [
+        11,
+        21,
+        31
+      ],
+      "savgol_polyorders": [
+        2,
+        3
+      ],
+      "fir_numtaps": 61,
+      "fir_cutoff_hz": 0.05,
+      "butter_orders": [
+        2,
+        4,
+        6
+      ],
+      "butter_cutoffs_hz": [
+        0.01,
+        0.03,
+        0.05,
+        0.1
+      ]
+    },
+    "spectral": {
+      "welch_nperseg": 256,
+      "welch_overlap": 0.5,
+      "welch_window": "hann"
+    },
+    "features": {
+      "core": [
+        "mean",
+        "delta_max",
+        "delta_min",
+        "auc",
+        "max_slope"
+      ],
+      "dft_bins": 5
+    },
+    "drift": {
+      "calibration_repetitions": [
+        1,
+        2
+      ],
+      "ratio_eps": 1e-06,
+      "ratio_max_abs_factor": 100.0
+    },
+    "classification": {
+      "knn_k": 5
+    }
+  }
+}

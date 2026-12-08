@@ -1,0 +1,202 @@
+{
+  "mathematical_verification": {
+    "all_passed": true,
+    "checks": [
+      {
+        "name": "Convolution Shift-Add & Nested == numpy.convolve",
+        "value": 0.0,
+        "threshold": 1e-12,
+        "passed": true
+      },
+      {
+        "name": "Manual DFT O(N^2) == numpy.fft.fft",
+        "value": 4.3347037803372913e-14,
+        "threshold": 1e-09,
+        "passed": true
+      },
+      {
+        "name": "Parseval Energy Theorem rel_diff",
+        "value": 2.153159805333638e-16,
+        "threshold": 1e-12,
+        "passed": true
+      },
+      {
+        "name": "Coherent Sinusoid Amplitude Recovery |A - 2.5|",
+        "value": 0.0,
+        "threshold": 1e-10,
+        "passed": true
+      },
+      {
+        "name": "Butterworth LP High-Freq Residual Ratio",
+        "value": 3.10669980406267e-05,
+        "threshold": 0.05,
+        "passed": true
+      }
+    ]
+  },
+  "capability_boundaries": {
+    "all_passed": true,
+    "checks": [
+      {
+        "dataset_id": "explosives",
+        "capability": "classification",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "DIBATASI (Kebijakan Akademik): Klasifikasi bahan peledak, optimasi deteksi, dan sistem peringatan dini dinonaktifkan."
+      },
+      {
+        "dataset_id": "explosives",
+        "capability": "fft_hz",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Spektrum DFT/FFT dalam Hz aktif (fs = 1 Hz)."
+      },
+      {
+        "dataset_id": "staircase",
+        "capability": "fft_hz",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "Spektrum dalam Hz dinonaktifkan karena tidak ada sumbu waktu reguler ber-Hz."
+      },
+      {
+        "dataset_id": "staircase",
+        "capability": "stft",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "STFT waktu-frekuensi dinonaktifkan untuk sumbu non-waktu atau timestamp tidak seragam."
+      },
+      {
+        "dataset_id": "staircase",
+        "capability": "fft_voltage_domain",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "FFT terhadap tegangan heater dalam satuan cycles/V aktif (dV = 0.2 V)."
+      },
+      {
+        "dataset_id": "staircase",
+        "capability": "derivative_voltage",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Turunan terhadap tegangan heater dR/dV dan d^2R/dV^2 valid (dV = 0.2 V)."
+      },
+      {
+        "dataset_id": "nh3_h2",
+        "capability": "fft_hz",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "Spektrum dalam Hz dinonaktifkan karena tidak ada sumbu waktu reguler ber-Hz."
+      },
+      {
+        "dataset_id": "nh3_h2",
+        "capability": "fft_index_domain",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "FFT & DFT dalam satuan cycles/sample valid pada grid indeks seragam."
+      },
+      {
+        "dataset_id": "nh3_h2",
+        "capability": "regression",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Regresi konsentrasi Gas A & Gas B (GroupKFold per Label blok; satuan konsentrasi tidak terdokumentasi)."
+      },
+      {
+        "dataset_id": "fruit",
+        "capability": "regular_sampling",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "Timestamp asinkron dan interval waktu tidak seragam (ada jeda antarsesi)."
+      },
+      {
+        "dataset_id": "fruit",
+        "capability": "temporal_filtering",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "Filter frekuensi Hz global dinonaktifkan karena sampling tidak reguler."
+      },
+      {
+        "dataset_id": "fruit",
+        "capability": "multimodal_fusion",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Fusi level fitur/sampel diizinkan hanya setelah verifikasi kecocokan sample_id & label antara MOS Gas dan AS7263 NIR (interpolasi garis waktu dilarang)."
+      },
+      {
+        "dataset_id": "polymer",
+        "capability": "fft_hz",
+        "expected": true,
+        "actual": true,
+        "passed": true,
+        "reason": "Spektrum DFT/FFT dalam Hz aktif (fs = 0.0333333 Hz)."
+      },
+      {
+        "dataset_id": "polymer",
+        "capability": "classification",
+        "expected": false,
+        "actual": false,
+        "passed": true,
+        "reason": "Nonaktif: sheet 'Raw Data' di .xlsx tidak memuat kolom label analit maupun konsentrasi."
+      }
+    ]
+  },
+  "calibration_class_support_diagnosis": {
+    "issue": "UserWarning: y_pred contains classes not in y_true",
+    "root_cause": "Model LDA/kNN dilatih atas seluruh 14 kelas pada Batch 1 (source). Ketika subset target_eval mengecualikan gas referensi (mis. exclude_chem_key pada modul non-reference) atau ketika sebuah fold uji kehilangan kelas langka, y_pred tetap dapat memprediksi ID kelas yang tidak ada di y_true.",
+    "verified_trigger_in_v1": "classification.py :: train_test_batches(..., exclude_chem_key=...) & compute_metrics()",
+    "resolution_in_v2": "compute_metrics sekarang mencatat unexpected_predicted_classes secara eksplisit dan menghitung balanced_accuracy sebagai macro-recall atas true_labels_present (identik secara matematis tanpa warning palsu)."
+  },
+  "dataset_inventory_summary": {
+    "total_datasets": 8,
+    "available_datasets": 8,
+    "blocked_datasets": [],
+    "total_recordings": 1453
+  },
+  "elapsed_seconds": 21.57,
+  "dataset_overview": {
+    "calibration": {
+      "status": "OK",
+      "n_recordings": 419
+    },
+    "beef": {
+      "status": "OK",
+      "n_recordings": 12
+    },
+    "pork": {
+      "status": "OK",
+      "n_recordings": 420
+    },
+    "nh3_h2": {
+      "status": "OK",
+      "n_recordings": 35
+    },
+    "explosives": {
+      "status": "OK",
+      "n_recordings": 420
+    },
+    "staircase": {
+      "status": "OK",
+      "n_recordings": 99
+    },
+    "fruit": {
+      "status": "OK",
+      "n_recordings": 40
+    },
+    "polymer": {
+      "status": "OK",
+      "n_recordings": 8
+    }
+  },
+  "exported_at": "2026-11-30T10:31:13.865108"
+}

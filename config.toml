@@ -1,0 +1,66 @@
+# E-NOSE SIGNAL LAB - konfigurasi analisis (semua nilai dapat diubah).
+# Nilai di sini adalah PARAMETER, bukan hasil. Batas fase diverifikasi pada audit (lihat docs/METHODOLOGY.md).
+
+[project]
+name = "E-NOSE SIGNAL LAB"
+version = "2.0.0"
+pipeline_version = "2.0.0"
+random_seed = 42
+
+[paths]
+# Path relatif terhadap project root (tidak ada path absolut mesin pengguna).
+datasets_root = "../Datasheets"
+dataset_zip_dir = "../Calibration chemicals selection for electronic noses based on Silhouette coefficient"
+raw_dir = "dataset/raw/data_extracted/data/dataset"
+results_dir = "results"
+cache_dir = "results/cache"
+
+[dataset]
+# Kolom numerik mengikuti Class_test.py (df.iloc[:, 5:51]) - DIVERIFIKASI pada audit.
+numeric_col_start = 5
+numeric_col_stop = 51
+saturation_code = -5000.0
+saturation_tol = 1.0
+
+[phases]
+# ptime = [2, 1, 6, 0, 15] menit (Class_test.py baris 183). Batas fase DAPAT DIKONFIGURASI (detik = indeks sampel jika Ts = 1 s).
+preparation_end = 120
+baseline_start = 120
+baseline_end = 180
+exposure_start = 181
+exposure_end = 541
+steady_state_tail = 40
+
+[preprocessing]
+baseline_method = "difference"   # none | difference | relative | zscore
+relative_min_abs_baseline = 1e-6
+
+[filters]
+moving_average_windows = [5, 11, 21, 41]
+median_windows = [3, 5, 7, 9]
+hampel_window = 11
+hampel_threshold = 3.0
+savgol_windows = [11, 21, 31]
+savgol_polyorders = [2, 3]
+fir_numtaps = 61
+fir_cutoff_hz = 0.05
+butter_orders = [2, 4, 6]
+butter_cutoffs_hz = [0.01, 0.03, 0.05, 0.10]
+
+[spectral]
+welch_nperseg = 256
+welch_overlap = 0.5
+welch_window = "hann"
+
+[features]
+core = ["mean", "delta_max", "delta_min", "auc", "max_slope"]
+dft_bins = 5
+
+[drift]
+# Pembagian honest protocol (P5): ditetapkan SEBELUM pemilihan gas referensi.
+calibration_repetitions = [1, 2]   # nomor ulangan target yang dipakai sebagai sampel kalibrasi/referensi
+ratio_eps = 1e-6
+ratio_max_abs_factor = 100.0
+
+[classification]
+knn_k = 5

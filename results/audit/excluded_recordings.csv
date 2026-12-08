@@ -1,0 +1,5 @@
+dataset_id,recording_id,reason,source_file
+calibration,cal_B2_20220415-yichun-30ppm-3,"saturasi/dropout kode -5000 panjang: [(1140, 314)]",jiaozhdf/20220415-yichun-30ppm-3.txt
+calibration,cal_B2_20220419-siqingfunan-100ppm-2,"saturasi/dropout kode -5000 panjang: [(1132, 320)]",jiaozhdf/20220419-siqingfunan-100ppm-2.txt
+calibration,cal_B2_20220426-anqi-30ppm-1,"saturasi/dropout kode -5000 panjang: [(916, 537)]",jiaozhdf/20220426-anqi-30ppm-1.txt
+calibration,cal_B2_20220429-yiquan-100ppm-5,"saturasi/dropout kode -5000 panjang: [(250, 1204)]",jiaozhdf/20220429-yiquan-100ppm-5.txt

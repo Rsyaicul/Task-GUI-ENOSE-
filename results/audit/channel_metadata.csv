@@ -1,0 +1,131 @@
+dataset_id,sample_recording,channel_index,channel_name,channel_type,channel_unit,min,median,max,std,is_quasi_constant
+calibration,cal_B1_20211210-anqi-100ppm-1,0,E01,environment,env_raw_unit,34.34,34.54,35.08,0.19786037248235902,False
+calibration,cal_B1_20211210-anqi-100ppm-1,1,E02,environment,env_raw_unit,66.54,67.07,67.49,0.24204040242503552,False
+calibration,cal_B1_20211210-anqi-100ppm-1,2,E03,environment,env_raw_unit,0.0,0.0,0.0,0.0,True
+calibration,cal_B1_20211210-anqi-100ppm-1,3,E04,environment,env_raw_unit,18.8,23.97,25.15,0.7151267982205919,False
+calibration,cal_B1_20211210-anqi-100ppm-1,4,E05,environment,env_raw_unit,0.0,0.7,1.22,0.3622506710785295,False
+calibration,cal_B1_20211210-anqi-100ppm-1,5,E06,environment,env_raw_unit,951.31,963.55,985.94,2.268250906361824,False
+calibration,cal_B1_20211210-anqi-100ppm-1,6,E07,environment,env_raw_unit,934.97,950.54,979.96,13.5690558119208,False
+calibration,cal_B1_20211210-anqi-100ppm-1,7,G01,gas_sensor,sensor_voltage_or_raw,109.253,153.046,383.759,49.09703915668556,False
+calibration,cal_B1_20211210-anqi-100ppm-1,8,G02,gas_sensor,sensor_voltage_or_raw,205.689,225.22,231.781,7.289583658022883,False
+calibration,cal_B1_20211210-anqi-100ppm-1,9,G03,gas_sensor,sensor_voltage_or_raw,807.648,857.391,917.816,30.628760195681647,False
+calibration,cal_B1_20211210-anqi-100ppm-1,10,G04,gas_sensor,sensor_voltage_or_raw,25.482,66.2235,712.28,224.72026020099685,False
+calibration,cal_B1_20211210-anqi-100ppm-1,11,G05,gas_sensor,sensor_voltage_or_raw,248.108,372.2385,1210.785,310.30893671057106,False
+calibration,cal_B1_20211210-anqi-100ppm-1,12,G06,gas_sensor,sensor_voltage_or_raw,157.776,247.26850000000002,320.282,43.886231060174,False
+calibration,cal_B1_20211210-anqi-100ppm-1,13,G07,gas_sensor,sensor_voltage_or_raw,1176.147,1183.777,1222.076,9.851677634073441,False
+calibration,cal_B1_20211210-anqi-100ppm-1,14,G08,gas_sensor,sensor_voltage_or_raw,-618.591,-7.477,83.923,141.8931330347086,False
+calibration,cal_B1_20211210-anqi-100ppm-1,15,G09,gas_sensor,sensor_voltage_or_raw,-1626.892,-93.8415,409.851,197.84939331249612,False
+calibration,cal_B1_20211210-anqi-100ppm-1,16,G10,gas_sensor,sensor_voltage_or_raw,70.496,128.021,440.826,52.712734446032044,False
+calibration,cal_B1_20211210-anqi-100ppm-1,17,G11,gas_sensor,sensor_voltage_or_raw,-19.531,-12.207,-4.73,3.3785631582025992,False
+calibration,cal_B1_20211210-anqi-100ppm-1,18,G12,gas_sensor,sensor_voltage_or_raw,67.291,326.843,493.317,102.60631914507113,False
+calibration,cal_B1_20211210-anqi-100ppm-1,19,G13,gas_sensor,sensor_voltage_or_raw,284.729,390.31949999999995,742.493,93.15405498285874,False
+calibration,cal_B1_20211210-anqi-100ppm-1,20,G14,gas_sensor,sensor_voltage_or_raw,66.376,77.057,96.283,8.14070439824021,False
+calibration,cal_B1_20211210-anqi-100ppm-1,21,G15,gas_sensor,sensor_voltage_or_raw,371.399,523.377,549.164,57.75155009688409,False
+calibration,cal_B1_20211210-anqi-100ppm-1,22,G16,gas_sensor,sensor_voltage_or_raw,220.337,317.3065,328.827,31.547320616624482,False
+calibration,cal_B1_20211210-anqi-100ppm-1,23,G17,gas_sensor,sensor_voltage_or_raw,751.038,1040.344,1273.499,148.4409233395179,False
+calibration,cal_B1_20211210-anqi-100ppm-1,24,G18,gas_sensor,sensor_voltage_or_raw,147.247,210.266,368.042,48.77844537561903,False
+calibration,cal_B1_20211210-anqi-100ppm-1,25,G19,gas_sensor,sensor_voltage_or_raw,-6.714,44.556,353.241,67.46870383978657,False
+calibration,cal_B1_20211210-anqi-100ppm-1,26,G20,gas_sensor,sensor_voltage_or_raw,460.51,636.902,656.738,64.48136940823724,False
+calibration,cal_B1_20211210-anqi-100ppm-1,27,G21,gas_sensor,sensor_voltage_or_raw,276.947,328.217,467.987,48.59388229048836,False
+calibration,cal_B1_20211210-anqi-100ppm-1,28,G22,gas_sensor,sensor_voltage_or_raw,-1146.698,-36.697500000000005,209.656,250.03407580468487,False
+calibration,cal_B1_20211210-anqi-100ppm-1,29,G23,gas_sensor,sensor_voltage_or_raw,81.329,106.659,119.629,12.21262274263375,False
+calibration,cal_B1_20211210-anqi-100ppm-1,30,G24,gas_sensor,sensor_voltage_or_raw,-115.662,438.385,601.349,115.54628881604842,False
+calibration,cal_B1_20211210-anqi-100ppm-1,31,G25,gas_sensor,sensor_voltage_or_raw,397.186,406.799,415.039,3.8495226569844863,False
+calibration,cal_B1_20211210-anqi-100ppm-1,32,G26,gas_sensor,sensor_voltage_or_raw,-12.36,-6.561,1.678,3.0465440624534477,False
+calibration,cal_B1_20211210-anqi-100ppm-1,33,G27,gas_sensor,sensor_voltage_or_raw,925.14,1081.3905,1148.987,53.722512745660474,False
+calibration,cal_B1_20211210-anqi-100ppm-1,34,G28,gas_sensor,sensor_voltage_or_raw,71.716,87.20400000000001,120.544,12.476218890067091,False
+calibration,cal_B1_20211210-anqi-100ppm-1,35,G29,gas_sensor,sensor_voltage_or_raw,144.653,171.967,226.288,21.680699770539622,False
+calibration,cal_B1_20211210-anqi-100ppm-1,36,G30,gas_sensor,sensor_voltage_or_raw,416.26,516.815,623.627,47.63348877136547,False
+calibration,cal_B1_20211210-anqi-100ppm-1,37,G31,gas_sensor,sensor_voltage_or_raw,116.577,166.54950000000002,223.084,27.33786774873794,False
+calibration,cal_B1_20211210-anqi-100ppm-1,38,G32,gas_sensor,sensor_voltage_or_raw,-396.881,-313.11,-250.702,13.821253488789637,False
+calibration,cal_B1_20211210-anqi-100ppm-1,39,G33,gas_sensor,sensor_voltage_or_raw,361.328,460.815,581.055,54.814533270650955,False
+calibration,cal_B1_20211210-anqi-100ppm-1,40,G34,gas_sensor,sensor_voltage_or_raw,27.466,182.343,399.17,129.36695890545474,False
+calibration,cal_B1_20211210-anqi-100ppm-1,41,G35,gas_sensor,sensor_voltage_or_raw,44.556,68.512,375.519,54.30877975982459,False
+calibration,cal_B1_20211210-anqi-100ppm-1,42,G36,gas_sensor,sensor_voltage_or_raw,39.063,55.847,316.162,51.89548055916655,False
+calibration,cal_B1_20211210-anqi-100ppm-1,43,G37,gas_sensor,sensor_voltage_or_raw,72.327,78.735,91.248,1.6178337376452014,False
+calibration,cal_B1_20211210-anqi-100ppm-1,44,G38,gas_sensor,sensor_voltage_or_raw,2510.376,2513.885,2516.479,0.6650498325446553,False
+calibration,cal_B1_20211210-anqi-100ppm-1,45,G39,gas_sensor,sensor_voltage_or_raw,2180.481,2190.094,2200.317,2.791158608779305,False
+beef,beef_1_Inside-Outside,0,MQ135,gas_sensor,raw_adc_or_voltage,10.95,13.08,18.0,1.1007185243117363,False
+beef,beef_1_Inside-Outside,1,MQ136,gas_sensor,raw_adc_or_voltage,4.87,6.47,15.84,1.464926610014811,False
+beef,beef_1_Inside-Outside,2,MQ137,gas_sensor,raw_adc_or_voltage,7.67,21.5,22.71,4.01535470847437,False
+beef,beef_1_Inside-Outside,3,MQ138,gas_sensor,raw_adc_or_voltage,7.73,10.37,21.43,2.1370767982266208,False
+beef,beef_1_Inside-Outside,4,MQ2,gas_sensor,raw_adc_or_voltage,4.9,6.81,16.8,1.358022109322052,False
+beef,beef_1_Inside-Outside,5,MQ3,gas_sensor,raw_adc_or_voltage,10.74,14.77,24.18,2.0950582157205893,False
+beef,beef_1_Inside-Outside,6,MQ4,gas_sensor,raw_adc_or_voltage,3.72,5.34,12.75,1.954458825299995,False
+beef,beef_1_Inside-Outside,7,MQ5,gas_sensor,raw_adc_or_voltage,8.34,15.25,22.49,3.0751549688628232,False
+beef,beef_1_Inside-Outside,8,MQ6,gas_sensor,raw_adc_or_voltage,13.78,18.08,31.71,0.9921320239393038,False
+beef,beef_1_Inside-Outside,9,MQ8,gas_sensor,raw_adc_or_voltage,29.46,37.67,46.51,2.7586071846054963,False
+beef,beef_1_Inside-Outside,10,MQ9,gas_sensor,raw_adc_or_voltage,9.59,11.75,14.88,0.7779575080449528,False
+pork,pork_S000_01,0,MQ2,gas_sensor,Rs_or_voltage_raw,193.0,195.0,197.0,0.7092640943651072,False
+pork,pork_S000_01,1,MQ4,gas_sensor,Rs_or_voltage_raw,251.0,253.0,258.0,0.9944289260117531,False
+pork,pork_S000_01,2,MQ6,gas_sensor,Rs_or_voltage_raw,257.0,259.0,265.0,1.4902460646931208,False
+pork,pork_S000_01,3,MQ9,gas_sensor,Rs_or_voltage_raw,274.0,276.0,285.0,1.9104246183040625,False
+pork,pork_S000_01,4,MQ135,gas_sensor,Rs_or_voltage_raw,247.0,254.0,304.0,7.837658380465998,False
+pork,pork_S000_01,5,MQ136,gas_sensor,Rs_or_voltage_raw,769.0,801.0,817.0,6.81175454637056,False
+pork,pork_S000_01,6,MQ137,gas_sensor,Rs_or_voltage_raw,322.0,331.0,348.0,4.054181654648554,False
+pork,pork_S000_01,7,MQ138,gas_sensor,Rs_or_voltage_raw,126.0,128.0,130.0,0.7386173268720113,False
+pork,pork_S000_01,8,Temperature,environment,degC_documented,26.7,26.8,27.5,0.1445298892578585,False
+pork,pork_S000_01,9,Humidity,environment,percent_RH_documented,60.6,71.4,89.3,6.503367503754411,False
+nh3_h2,nh3_h2_block_01_L01,0,feature 1,gas_sensor,raw_feature_undocumented,0.983,1.1,1.259,0.06891036792477799,False
+nh3_h2,nh3_h2_block_01_L01,1,feature 2,gas_sensor,raw_feature_undocumented,0.991,1.136,1.41,0.12015459961500759,False
+nh3_h2,nh3_h2_block_01_L01,2,feature 3,gas_sensor,raw_feature_undocumented,1.007,1.091,1.622,0.22123036126263812,False
+nh3_h2,nh3_h2_block_01_L01,3,feature 4,gas_sensor,raw_feature_undocumented,1.003,1.02,1.311,0.12473832315435501,False
+nh3_h2,nh3_h2_block_01_L01,4,feature 5,gas_sensor,raw_feature_undocumented,1.0,1.035,1.72,0.2876158542055313,False
+nh3_h2,nh3_h2_block_01_L01,5,feature 6,gas_sensor,raw_feature_undocumented,0.966,1.913,3.401,0.6199350554442945,False
+nh3_h2,nh3_h2_block_01_L01,6,feature 7,gas_sensor,raw_feature_undocumented,1.007,2.2,5.986,1.530387489376061,False
+nh3_h2,nh3_h2_block_01_L01,7,feature 8,gas_sensor,raw_feature_undocumented,1.041,1.749,8.585,2.688655922579514,False
+nh3_h2,nh3_h2_block_01_L01,8,feature 9,gas_sensor,raw_feature_undocumented,0.968,1.9,8.489,2.5493468257184237,False
+nh3_h2,nh3_h2_block_01_L01,9,feature 10,gas_sensor,raw_feature_undocumented,0.954,1.98,7.783,2.2049319008865025,False
+explosives,explosives_wf_001,0,Temp,environment,sensor_raw_temp,0.0,2.0,3.0,1.2460560001683534,False
+explosives,explosives_wf_001,1,MOX1,gas_sensor,sensor_raw_mox,0.0,29.5,71.0,16.60518660606445,False
+explosives,explosives_wf_001,2,MOX2,gas_sensor,sensor_raw_mox,0.0,21.0,31.0,6.526713482978159,False
+explosives,explosives_wf_001,3,MOX3,gas_sensor,sensor_raw_mox,0.0,3.0,8.0,2.385090261511198,False
+explosives,explosives_wf_001,4,MOX4,gas_sensor,sensor_raw_mox,0.0,86.0,329.0,106.68773229487178,False
+explosives,explosives_wf_001,5,MOX5,gas_sensor,sensor_raw_mox,0.0,6.0,14.0,2.78132462446703,False
+explosives,explosives_wf_001,6,MOX6,gas_sensor,sensor_raw_mox,0.0,22.0,41.0,9.085064666803424,False
+staircase,staircase_C01_R01,0,S01,gas_sensor,sensor_response_raw,0.0175853751005086,0.0850897183257024,0.317936582662929,0.11146710837565396,False
+staircase,staircase_C01_R01,1,S02,gas_sensor,sensor_response_raw,0.0104548908035758,0.0833562341378251,0.317607216178207,0.11036152192554789,False
+staircase,staircase_C01_R01,2,S03,gas_sensor,sensor_response_raw,0.00062903665240313,0.0367044889978684,0.135379104764652,0.04412375985639771,False
+staircase,staircase_C01_R01,3,S04,gas_sensor,sensor_response_raw,0.00631582075948364,0.069449260429773,0.113125018575943,0.03729058947032222,False
+staircase,staircase_C01_R01,4,S05,gas_sensor,sensor_response_raw,0.00188562073053692,0.0501665443459608,0.0776830576412805,0.02716260606511729,False
+staircase,staircase_C01_R01,5,S06,gas_sensor,sensor_response_raw,0.00182156575456379,0.0468987183040958,0.122251701668009,0.04234394439099433,False
+staircase,staircase_C01_R01,6,S07,gas_sensor,sensor_response_raw,0.00262315549003167,0.115432123361358,0.173865402239312,0.04137381932187894,False
+staircase,staircase_C01_R01,7,S08,gas_sensor,sensor_response_raw,0.0170252003384143,0.178103938325237,0.411703755810526,0.12387788361555549,False
+staircase,staircase_C01_R01,8,S09,gas_sensor,sensor_response_raw,0.016983077576272,0.171808091223388,0.256966094498696,0.07542035622365344,False
+staircase,staircase_C01_R01,9,S10,gas_sensor,sensor_response_raw,0.0292438332935906,0.0996807355006228,0.122850594812283,0.02809422377894449,False
+staircase,staircase_C01_R01,10,S11,gas_sensor,sensor_response_raw,0.0167131966068933,0.0619134543111776,0.133705572855148,0.031801157239035906,False
+staircase,staircase_C01_R01,11,S12,gas_sensor,sensor_response_raw,0.00373689142254371,0.0960762640063292,0.265336123844846,0.08058336120546444,False
+staircase,staircase_C01_R01,12,S13,gas_sensor,sensor_response_raw,0.0145075829167679,0.114659436772096,0.170376115278584,0.03817531593830643,False
+staircase,staircase_C01_R01,13,S14,gas_sensor,sensor_response_raw,0.0026835601511605,0.129807803769736,0.143231400551782,0.040599500967665625,False
+staircase,staircase_C01_R01,14,S15,gas_sensor,sensor_response_raw,0.00822721381836117,0.0657390063330656,0.105621054951282,0.02518573930840003,False
+staircase,staircase_C01_R01,15,S16,gas_sensor,sensor_response_raw,0.0539353694872403,0.12280946557116,0.37711666160501,0.10929998320240202,False
+staircase,staircase_C01_R01,16,S17,gas_sensor,sensor_response_raw,0.0881053958606411,0.218435091879075,0.361379897643121,0.08773470369567349,False
+staircase,staircase_C01_R01,17,S18,gas_sensor,sensor_response_raw,0.10016019790669,0.135554057130095,0.328951154670435,0.08202636836329667,False
+staircase,staircase_C01_R01,18,S19,gas_sensor,sensor_response_raw,0.00055538341917423,0.00349014632891599,0.072188152210134,0.025514067901332437,False
+staircase,staircase_C01_R01,19,S20,gas_sensor,sensor_response_raw,0.000346907034696484,0.00429008366241307,0.0850558231236663,0.03089747749675702,False
+staircase,staircase_C01_R01,20,S21,gas_sensor,sensor_response_raw,0.00306059132301386,0.0137265424541752,0.0514347045900484,0.015535480802476439,False
+staircase,staircase_C01_R01,21,S22,gas_sensor,sensor_response_raw,0.0382325677206712,0.168881106876781,0.379915542280359,0.11375143466644907,False
+staircase,staircase_C01_R01,22,S23,gas_sensor,sensor_response_raw,0.0225985002218382,0.211685468444289,0.425072915984783,0.1255828763741028,False
+staircase,staircase_C01_R01,23,S24,gas_sensor,sensor_response_raw,0.0249114643761805,0.142671437162487,0.365270952418559,0.11114060536384242,False
+staircase,staircase_C01_R01,24,S25,gas_sensor,sensor_response_raw,0.0103316243753654,0.198150431565968,0.390557466415732,0.12073387627622563,False
+staircase,staircase_C01_R01,25,S26,gas_sensor,sensor_response_raw,0.0256223494414672,0.199471760277189,0.47275413027644,0.14346187975695818,False
+staircase,staircase_C01_R01,26,S27,gas_sensor,sensor_response_raw,0.0592661242185291,0.22968961075681,0.395911218623355,0.11550881059297008,False
+staircase,staircase_C01_R01,27,S28,gas_sensor,sensor_response_raw,0.00377706219494909,0.0551370071085727,0.147477570528787,0.051560370559421816,False
+staircase,staircase_C01_R01,28,S29,gas_sensor,sensor_response_raw,0.000438131254900154,0.0611077802887062,0.107734169625974,0.03935352019299936,False
+staircase,staircase_C01_R01,29,S30,gas_sensor,sensor_response_raw,0.000645011741229353,0.0683208530280268,0.13218709371819,0.044771903996140956,False
+fruit,fruit_apple_as7263_nir,0,NIR_B1,nir,spectral_raw,1.0814906358718872,7.5704345703125,101.66011810302734,21.240478365456838,False
+fruit,fruit_apple_as7263_nir,1,NIR_B2,nir,spectral_raw,2.51594614982605,7.54783821105957,66.25324249267578,15.261909391445661,False
+fruit,fruit_apple_as7263_nir,2,NIR_B3,nir,spectral_raw,2.416187047958374,7.248560905456543,100.6744613647461,18.865810109039092,False
+fruit,fruit_apple_as7263_nir,3,NIR_B4,nir,spectral_raw,2.9622974395751953,8.886892318725586,251.05470275878906,33.85092130910935,False
+fruit,fruit_apple_as7263_nir,4,NIR_B5,nir,spectral_raw,10.723313331604004,34.119632720947266,80.91226959228516,9.989766520166429,False
+fruit,fruit_apple_as7263_nir,5,NIR_B6,nir,spectral_raw,32.246849060058594,73.3893814086914,145.6667938232422,17.11315087134153,False
+fruit,fruit_apple_mq135,0,MQ135,gas_sensor,gas_raw,0.148,0.16400000000000003,0.274,0.011858529450779812,False
+fruit,fruit_apple_mq4,0,MQ4,gas_sensor,gas_raw,-0.034,0.136,0.248,0.03611536889677643,False
+fruit,fruit_apple_tgs2602,0,TGS2602,gas_sensor,gas_raw,0.032,0.036000000000000004,0.046,0.00228331553076626,False
+polymer,polymer_ida_1,0,Sensor 1,gas_sensor,ohm_documented,90768.928,92965.29,104465.179,1823.8209757635682,False
+polymer,polymer_ida_1,1,Sensor 2,gas_sensor,ohm_documented,209924.82,215561.15000000002,239562.35,4607.473985167218,False
+polymer,polymer_ida_1,2,Sensor 3,gas_sensor,ohm_documented,203570.27,208862.31,229237.75,3239.203432116027,False
+polymer,polymer_ida_1,3,Sensor 4,gas_sensor,ohm_documented,172236.81,175930.0,190368.74,2432.3443145376523,False
+polymer,polymer_ida_1,4,Sensor 5,gas_sensor,ohm_documented,79930.837,86656.4805,93047.081,1134.886233705442,False
+polymer,polymer_ida_1,5,Sensor 6,gas_sensor,ohm_documented,115077.039,119657.7605,135004.46,3763.4868161644454,False
+polymer,polymer_ida_1,6,Sensor 7,gas_sensor,ohm_documented,5899.5624,6017.8549,6969.4945,148.41942967074974,False
