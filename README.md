@@ -31,7 +31,7 @@ Laporan lengkap beserta seluruh grafik 8 dataset (`Raw -> Cleaned -> Filtered ->
 - **Lampiran Grafik Ringkasan 8 Dataset (PDF)**: [`report/ringkasan_figur_8_dataset.pdf`](report/ringkasan_figur_8_dataset.pdf)
 - **Figur PNG 300-DPI & Metrik JSON**: [`report/figures/`](report/figures/) dan [`report/report_metrics.json`](report/report_metrics.json)
 
-## 3. Cara Menjalankan di Windows (Untuk Dosen / Penguji)
+## 3. Cara Menjalankan di Windows
 
 Prasyarat minimal hanya **Python 3.10+ (64-bit)** di PATH Windows (tidak wajib menginstal Rust/Cargo karena executable `enose_signal_lab.exe` sudah disertakan).
 
